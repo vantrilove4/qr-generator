@@ -6,9 +6,17 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
 import { headers } from "next/headers";
 import LanguageSwitcher from "@/components/language-switcher";
+import PwaControls from "@/components/pwa-controls";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://qrfree.io.vn"),
+  applicationName: "QRFree",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "QRFree",
+    statusBarStyle: "default",
+  },
 
   title: "QRFree - Tạo & Quét Mã QR Miễn Phí",
 
@@ -126,12 +134,13 @@ export default async function RootLayout({
 
         {/* Favicon */}
         <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
         <meta name="google-adsense-account" content="ca-pub-7426230349740633"></meta>
       </head>
 
       <body suppressHydrationWarning>
-        <div className="mx-auto flex max-w-7xl justify-end px-5 pt-3 sm:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 pt-3 sm:px-8">
+          <PwaControls />
           <LanguageSwitcher />
         </div>
         {children}

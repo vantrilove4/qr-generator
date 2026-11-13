@@ -100,27 +100,35 @@ export default function QrScanner() {
   const [scanCount, setScanCount] = useState(0);
 
   const fetchScanCount = useCallback(async () => {
-    const { data } = await supabase
-      .from("qr_downloads")
-      .select("downloads")
-      .eq("qr_text", 2)
-      .single();
-    if (data) setScanCount(data.downloads);
+    try {
+      const { data } = await supabase
+        .from("qr_downloads")
+        .select("downloads")
+        .eq("qr_text", 2)
+        .single();
+      if (data) setScanCount(data.downloads);
+    } catch {
+      // Scan results remain available if the optional counter is offline.
+    }
   }, []);
 
   const incrementScanCount = useCallback(async () => {
-    const { data } = await supabase
-      .from("qr_downloads")
-      .select("downloads")
-      .eq("qr_text", 2)
-      .single();
-    if (!data) return;
-    const newCount = data.downloads + 1;
-    await supabase
-      .from("qr_downloads")
-      .update({ downloads: newCount })
-      .eq("qr_text", 2);
-    setScanCount(newCount);
+    try {
+      const { data } = await supabase
+        .from("qr_downloads")
+        .select("downloads")
+        .eq("qr_text", 2)
+        .single();
+      if (!data) return;
+      const newCount = data.downloads + 1;
+      await supabase
+        .from("qr_downloads")
+        .update({ downloads: newCount })
+        .eq("qr_text", 2);
+      setScanCount(newCount);
+    } catch {
+      // Do not treat a counter failure as a QR decoding failure.
+    }
   }, []);
 
   const processImageFile = useCallback(async (file: File) => {
@@ -142,7 +150,7 @@ export default function QrScanner() {
       setResult(decoded.getText());
       setScanError("");
       setImageStatus(t.imageReadSuccess);
-      await incrementScanCount();
+      void incrementScanCount();
     } catch (error) {
       console.error(error);
       setImageStatus(t.imageReadFail);
@@ -169,7 +177,7 @@ export default function QrScanner() {
     };
     window.addEventListener("paste", handlePaste);
     return () => window.removeEventListener("paste", handlePaste);
-  }, [processImageFile]);
+  }, [processImageFile, t.imageLoading]);
 
   useEffect(() => () => {
     const scanner = scannerRef.current;

@@ -91,6 +91,9 @@ export default function Home() {
     downloadPdf: isEnglish ? "Download PDF" : "Tải PDF",
     share: isEnglish ? "Share" : "Chia sẻ",
     privacyNote: isEnglish ? "Your QR Code is generated on your device. Test it before printing or sharing." : "QR được tạo trên thiết bị của bạn. Hãy quét thử trước khi in hoặc chia sẻ.",
+    offlineNotice: isEnglish
+      ? "Offline mode: QR creation, frames, logos, and PNG/PDF exports run on this device. Usage counters need an Internet connection."
+      : "Bạn đang ngoại tuyến. Tạo QR, chỉnh khung/logo và tải PNG/PDF vẫn chạy trên thiết bị; bộ đếm cần Internet.",
   };
 
   type FrameStyle = "none" | "rounded" | "label" | "double" | "gradient" | "ticket" | "sticker" | "minimal" | "soft" | "pointer" | "scallop" | "ribbon" | "envelope" | "bag" | "phone" | "hand";
@@ -114,6 +117,7 @@ export default function Home() {
   const [qrValue, setQrValue] = useState<string | null>(null);
   const [formError, setFormError] = useState("");
   const [history, setHistory] = useState<{ text: string }[]>([]);
+  const [isOnline, setIsOnline] = useState(true);
   const [downloadCount, setDownloadCount] = useState<number>(0);
   const [logo, setLogo] = useState<string | null>(null);
   const [qrColor, setQrColor] = useState("#000000");
@@ -178,30 +182,48 @@ export default function Home() {
   }, [history]);
 
   useEffect(() => {
+    const updateConnection = () => setIsOnline(navigator.onLine);
+    updateConnection();
+    window.addEventListener("online", updateConnection);
+    window.addEventListener("offline", updateConnection);
+    return () => {
+      window.removeEventListener("online", updateConnection);
+      window.removeEventListener("offline", updateConnection);
+    };
+  }, []);
+
+  useEffect(() => {
     const fetchCount = async () => {
-      const { data } = await supabase
+      try {
+        const { data } = await supabase
+          .from("qr_downloads")
+          .select("downloads")
+          .eq("qr_text", 1)
+          .single();
+        if (data) setDownloadCount(data.downloads);
+      } catch {
+        // QR generation does not depend on the optional usage counter.
+      }
+    };
+    void fetchCount();
+  }, []);
+
+  const increaseDownload = async () => {
+    try {
+      const { data: existing } = await supabase
         .from("qr_downloads")
         .select("downloads")
         .eq("qr_text", 1)
         .single();
-      if (data) setDownloadCount(data.downloads);
-    };
-    fetchCount();
-  }, []);
-
-  const increaseDownload = async () => {
-    const { data: existing } = await supabase
-      .from("qr_downloads")
-      .select("downloads")
-      .eq("qr_text", 1)
-      .single();
-
-    if (existing) {
-      await supabase
-        .from("qr_downloads")
-        .update({ downloads: existing.downloads + 1 })
-        .eq("qr_text", 1)
-        .single();
+      if (existing) {
+        await supabase
+          .from("qr_downloads")
+          .update({ downloads: existing.downloads + 1 })
+          .eq("qr_text", 1)
+          .single();
+      }
+    } catch {
+      // Do not block local QR generation when the metrics service is offline.
     }
   };
 
@@ -257,7 +279,7 @@ export default function Home() {
     setFormError("");
     setQrValue(value);
     setHistory((prev) => [{ text: value }, ...prev].slice(0, 10));
-    await increaseDownload();
+    void increaseDownload();
   };
 
   const drawRoundedRect = (
@@ -610,6 +632,7 @@ export default function Home() {
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{copy.createTitle}</h1>
           <p className="mt-3 text-base leading-7 text-slate-600">{copy.createDescription}</p>
         </div>
+        {!isOnline && <p role="status" className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">{copy.offlineNotice}</p>}
 
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(340px,0.85fr)]">
           <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">

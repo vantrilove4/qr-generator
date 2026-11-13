@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#06b6d4">
+    <meta name="robots" content="noindex,nofollow">
+    <title>QRFree · Ngoại tuyến</title>
+    <link rel="icon" href="/icons/icon-192.png">
+    <style>
+      :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; background: #f8fafc; color: #0f172a; }
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
+      main { width: min(100%, 520px); padding: 32px; border: 1px solid #e2e8f0; border-radius: 24px; background: #fff; box-shadow: 0 20px 60px #0f172a12; text-align: center; }
+      img { width: 68px; height: 68px; border-radius: 18px; }
+      h1 { margin: 22px 0 10px; font-size: clamp(1.6rem, 5vw, 2rem); }
+      p { color: #475569; line-height: 1.7; }
+      a { display: inline-flex; justify-content: center; margin-top: 12px; padding: 13px 20px; border-radius: 12px; background: #0891b2; color: #fff; font-weight: 700; text-decoration: none; }
+      small { display: block; margin-top: 20px; color: #64748b; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icons/icon-192.png" width="68" height="68" alt="QRFree">
+      <h1 id="title">Bạn đang ngoại tuyến</h1>
+      <p id="description">Không có kết nối Internet. Nếu công cụ tạo QR đã được tải trước đó, bạn vẫn có thể mở và tạo mã ngay trên thiết bị.</p>
+      <a id="generator-link" href="/generate">Mở công cụ tạo QR</a>
+      <small id="footnote">Các bộ đếm và chức năng cần máy chủ sẽ hoạt động lại khi có Internet.</small>
+    </main>
+    <script>
+      (function () {
+        var english = location.pathname.indexOf("/en/") === 0 || /(?:^|;\s*)qrfree-locale=en(?:;|$)/.test(document.cookie);
+        document.documentElement.lang = english ? "en" : "vi";
+        document.title = english ? "QRFree · Offline" : "QRFree · Ngoại tuyến";
+        document.getElementById("title").textContent = english ? "You’re offline" : "Bạn đang ngoại tuyến";
+        document.getElementById("description").textContent = english
+          ? "There’s no Internet connection. If the QR generator was loaded before, you can still open it and create codes on this device."
+          : "Không có kết nối Internet. Nếu công cụ tạo QR đã được tải trước đó, bạn vẫn có thể mở và tạo mã ngay trên thiết bị.";
+        document.getElementById("generator-link").href = english ? "/en/generate" : "/generate";
+        document.getElementById("generator-link").textContent = english ? "Open QR Generator" : "Mở công cụ tạo QR";
+        document.getElementById("footnote").textContent = english
+          ? "Counters and server-dependent features will resume when you’re back online."
+          : "Các bộ đếm và chức năng cần máy chủ sẽ hoạt động lại khi có Internet.";
+      })();
+    </script>
+  </body>
+</html>
