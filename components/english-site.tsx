@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, QrCode, ScanLine, ShieldCheck } from "lucide-react";
+import { ArrowRight, QrCode, ScanLine, ShieldCheck, WifiOff } from "lucide-react";
 
 export type EnglishPost = {
   slug: string;
@@ -199,6 +199,21 @@ export function EnglishHome() {
           <Link href="/en/generate" className="rounded-3xl border border-cyan-400/20 bg-white/[0.04] p-7"><QrCode size={26} className="text-cyan-300"/><h3 className="mt-4 text-xl font-bold">Create a QR Code</h3><p className="mt-2 leading-7 text-slate-300">Make a code for a URL, Wi-Fi network, text, contact, or wallet. Customize its colors, add a logo, and download PNG or PDF.</p></Link>
           <Link href="/en/scan" className="rounded-3xl border border-blue-400/20 bg-white/[0.04] p-7"><ScanLine size={26} className="text-blue-300"/><h3 className="mt-4 text-xl font-bold">Scan a QR Code</h3><p className="mt-2 leading-7 text-slate-300">Scan with your camera, upload an image, select an area of your screen, or paste a QR image from the clipboard.</p></Link>
         </div></section>
+        <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20">
+          <div className="relative overflow-hidden rounded-3xl border border-emerald-300/20 bg-gradient-to-br from-emerald-400/10 via-cyan-400/[0.06] to-blue-500/10 p-6 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-8">
+            <div aria-hidden="true" className="absolute -right-12 -top-16 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl" />
+            <div className="relative flex items-start gap-4 sm:gap-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-emerald-300/20 bg-emerald-300/10 text-emerald-300 sm:h-14 sm:w-14"><WifiOff size={25} /></div>
+              <div className="max-w-3xl">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">Works offline</p>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Create QR Codes even without a connection</h2>
+                <p className="mt-3 leading-7 text-slate-300">Open the QR generator while online so it can be saved on your device. You can then create and download QR Codes offline. If you installed QRFree, choose “Open QR Generator” when the offline screen appears.</p>
+                <p className="mt-2 text-sm leading-6 text-slate-400">Usage counters need an Internet connection; QR content is processed on your device.</p>
+              </div>
+            </div>
+            <Link href="/en/generate" className="relative mt-6 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/10 px-5 py-3 text-sm font-bold text-emerald-100 transition hover:bg-emerald-300/20 lg:mt-0">Open QR Generator <ArrowRight size={16} /></Link>
+          </div>
+        </section>
         <footer className="border-t border-slate-800 px-5 py-8 text-center text-sm text-slate-500"><p>© 2026 QRFree.io.vn · Free QR Code tools</p><nav aria-label="Additional links" className="mt-4 flex flex-wrap justify-center gap-5"><Link href="/en/about">About</Link><Link href="/en/contact">Contact</Link><Link href="/en/privacy">Privacy</Link><Link href="/en/terms">Terms</Link><Link href="/en/blog">Blog</Link></nav></footer>
       </div>
     </main>

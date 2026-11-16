@@ -9,21 +9,36 @@ type InstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 };
 
+type NavigatorWithInstall = Navigator & {
+  install?: () => Promise<void>;
+  standalone?: boolean;
+};
+
+declare global {
+  interface Window {
+    qrfreeInstallPrompt?: InstallPromptEvent;
+  }
+}
+
 export default function PwaControls() {
   const pathname = usePathname() || "/";
   const isEnglish = pathname === "/en" || pathname.startsWith("/en/");
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const [isIosSafari, setIsIosSafari] = useState(false);
+  const [supportsWebInstall, setSupportsWebInstall] = useState(false);
   const [isInstalled, setIsInstalled] = useState(false);
   const [showIosInstructions, setShowIosInstructions] = useState(false);
 
   useEffect(() => {
     const checkInstalled = () => {
       const standalone = window.matchMedia("(display-mode: standalone)").matches
-        || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+        || (navigator as NavigatorWithInstall).standalone === true;
       setIsInstalled(standalone);
     };
     checkInstalled();
+    setSupportsWebInstall(
+      typeof (Navigator.prototype as NavigatorWithInstall).install === "function",
+    );
 
     const userAgent = navigator.userAgent;
     const isIosDevice = /iPad|iPhone|iPod/i.test(userAgent)
@@ -32,20 +47,21 @@ export default function PwaControls() {
       && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(userAgent);
     setIsIosSafari(isIosDevice && isSafari);
 
-    const handleBeforeInstallPrompt = (event: Event) => {
-      event.preventDefault();
-      setInstallPrompt(event as InstallPromptEvent);
+    const syncInstallPrompt = () => {
+      setInstallPrompt(window.qrfreeInstallPrompt ?? null);
     };
     const handleAppInstalled = () => {
+      window.qrfreeInstallPrompt = undefined;
       setInstallPrompt(null);
       setIsInstalled(true);
       setShowIosInstructions(false);
     };
 
-    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+    syncInstallPrompt();
+    window.addEventListener("qrfreeinstallready", syncInstallPrompt);
     window.addEventListener("appinstalled", handleAppInstalled);
     return () => {
-      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+      window.removeEventListener("qrfreeinstallready", syncInstallPrompt);
       window.removeEventListener("appinstalled", handleAppInstalled);
     };
   }, []);
@@ -75,13 +91,31 @@ export default function PwaControls() {
   }, [isEnglish]);
 
   const install = async () => {
-    if (installPrompt) {
+    const installNavigator = navigator as NavigatorWithInstall;
+    if (supportsWebInstall && installNavigator.install) {
       try {
-        await installPrompt.prompt();
-        const choice = await installPrompt.userChoice;
+        await installNavigator.install();
+        setIsInstalled(true);
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "AbortError")) {
+          console.error("QRFree could not be installed.", error);
+        }
+      }
+      return;
+    }
+
+    if (installPrompt) {
+      const promptEvent = installPrompt;
+      window.qrfreeInstallPrompt = undefined;
+      setInstallPrompt(null);
+      try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
         if (choice.outcome === "accepted") setIsInstalled(true);
-      } finally {
-        setInstallPrompt(null);
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "AbortError")) {
+          console.error("QRFree could not be installed.", error);
+        }
       }
       return;
     }
@@ -89,7 +123,7 @@ export default function PwaControls() {
     if (isIosSafari) setShowIosInstructions(true);
   };
 
-  if (isInstalled || (!installPrompt && !isIosSafari)) return null;
+  if (isInstalled || (!supportsWebInstall && !installPrompt && !isIosSafari)) return null;
 
   return (
     <>
@@ -97,7 +131,7 @@ export default function PwaControls() {
         type="button"
         onClick={install}
         className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-cyan-700/20 bg-cyan-50 px-3 py-1.5 text-xs font-semibold text-cyan-950 transition hover:bg-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600"
-        aria-haspopup={isIosSafari && !installPrompt ? "dialog" : undefined}
+        aria-haspopup={isIosSafari && !supportsWebInstall && !installPrompt ? "dialog" : undefined}
       >
         <Download aria-hidden="true" size={14} />
         {isEnglish ? "Install QRFree" : "Cài QRFree"}

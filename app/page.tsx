@@ -1,7 +1,7 @@
 import Link from "next/link";
 import VisitorCounter from "@/components/VisitorCounter";
 import { createPageMetadata } from "@/lib/seo";
-import { ArrowRight, QrCode, ScanLine, ShieldCheck } from "lucide-react";
+import { ArrowRight, QrCode, ScanLine, ShieldCheck, WifiOff } from "lucide-react";
 
 export const metadata = createPageMetadata(
   "QRFree - Tạo và quét mã QR miễn phí",
@@ -103,6 +103,28 @@ export default function HomePage() {
               <h3 className="mt-5 text-xl font-bold">Quét mã QR</h3>
               <p className="mt-2 max-w-lg leading-7 text-slate-300">Quét bằng camera, tải ảnh lên, chụp một vùng trên màn hình hoặc dán ảnh QR từ clipboard.</p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-blue-300">Mở công cụ <ArrowRight size={16} className="transition group-hover:translate-x-1" /></span>
+            </Link>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20">
+          <div className="relative overflow-hidden rounded-3xl border border-emerald-300/20 bg-gradient-to-br from-emerald-400/10 via-cyan-400/[0.06] to-blue-500/10 p-6 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-8">
+            <div aria-hidden="true" className="absolute -right-12 -top-16 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl" />
+            <div className="relative flex items-start gap-4 sm:gap-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-emerald-300/20 bg-emerald-300/10 text-emerald-300 sm:h-14 sm:w-14">
+                <WifiOff size={25} />
+              </div>
+              <div className="max-w-3xl">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">Dùng được khi ngoại tuyến</p>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Tạo mã QR ngay cả khi mất mạng</h2>
+                <p className="mt-3 leading-7 text-slate-300">
+                  Mở công cụ tạo QR khi còn mạng để lưu sẵn trên thiết bị. Sau đó, bạn vẫn có thể tạo và tải mã QR ngoại tuyến. Nếu đã cài QRFree, khi mở ứng dụng lúc mất mạng, hãy chọn “Mở công cụ tạo QR”.
+                </p>
+                <p className="mt-2 text-sm leading-6 text-slate-400">Bộ đếm lượt tạo cần kết nối Internet; nội dung QR được xử lý ngay trên thiết bị.</p>
+              </div>
+            </div>
+            <Link href="/generate" className="relative mt-6 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/10 px-5 py-3 text-sm font-bold text-emerald-100 transition hover:bg-emerald-300/20 lg:mt-0">
+              Mở công cụ tạo QR <ArrowRight size={16} />
             </Link>
           </div>
         </section>

@@ -111,6 +111,16 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <head>
+        <Script id="pwa-install-capture" strategy="beforeInteractive">
+          {`
+            window.addEventListener("beforeinstallprompt", (event) => {
+              event.preventDefault();
+              window.qrfreeInstallPrompt = event;
+              window.dispatchEvent(new Event("qrfreeinstallready"));
+            });
+          `}
+        </Script>
+
         {/* Google Analytics */}
         <Script
           strategy="afterInteractive"
