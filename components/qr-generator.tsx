@@ -694,6 +694,14 @@ export default function Home() {
                 </div>
               </details>
 
+              <p className="-mt-2 rounded-xl bg-cyan-50 px-3 py-2 text-xs leading-5 text-slate-600">
+                {isEnglish ? "Need a transparent logo background? " : "Muốn làm nền logo trong suốt? "}
+                <a href="https://www.xoanenanh.io.vn/" target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-700 underline decoration-cyan-700/40 underline-offset-2 hover:text-cyan-900">
+                  {isEnglish ? "Remove image background" : "Xóa nền ảnh"}
+                </a>
+                {isEnglish ? " before adding it to your QR Code." : " trước khi tải lên mã QR."}
+              </p>
+
               <details className="group rounded-2xl border border-slate-200 bg-slate-50 p-4">
                 <summary className="cursor-pointer list-none text-sm font-semibold text-slate-800 marker:hidden">
                   {copy.createFrame}
