@@ -24,6 +24,11 @@ const routes = [
 "/blog/cach-tao-ma-qr-pdf",
 "/blog/cach-tao-ma-qr-danh-thiep-vcard",
 "/blog/nhung-loi-thuong-gap-khi-quet-ma-qr",
+"/blog/rut-gon-link-la-gi",
+"/blog/cach-rut-gon-link",
+"/blog/rut-gon-link-cho-ma-qr",
+"/blog/link-rut-gon-co-an-toan-khong",
+"/blog/link-rut-gon-co-het-han-khong",
 
 // Static Pages
 "/about",

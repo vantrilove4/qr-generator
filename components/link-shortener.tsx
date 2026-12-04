@@ -41,6 +41,8 @@ export default function LinkShortener() {
         qrTitle: "Use it in a QR Code",
         qrText: "Add the short link to a QR Code and share it in print or online.",
         qrAction: "Create a QR Code",
+        guidePrompt: "Want to learn how short links work?",
+        guideAction: "Read the guide",
         secure: "Only http:// and https:// links are supported.",
       }
     : {
@@ -63,6 +65,8 @@ export default function LinkShortener() {
         qrTitle: "Dùng link trong mã QR",
         qrText: "Thêm link rút gọn vào mã QR để chia sẻ trên bản in hoặc trực tuyến.",
         qrAction: "Tạo mã QR",
+        guidePrompt: "Muốn hiểu link rút gọn hoạt động thế nào?",
+        guideAction: "Đọc hướng dẫn",
         secure: "Chỉ hỗ trợ đường dẫn http:// và https://.",
       };
 
@@ -190,6 +194,7 @@ export default function LinkShortener() {
           </div>
           <Link href={isEnglish ? "/en/generate" : "/generate"} className="inline-flex shrink-0 items-center justify-center rounded-xl bg-indigo-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-800">{copy.qrAction}</Link>
         </section>
+        <p className="mt-5 text-center text-sm text-slate-500">{copy.guidePrompt} <Link href={isEnglish ? "/en/blog/rut-gon-link-la-gi" : "/blog/rut-gon-link-la-gi"} className="font-semibold text-cyan-800 underline underline-offset-2 hover:text-cyan-950">{copy.guideAction}</Link></p>
       </div>
     </main>
   );

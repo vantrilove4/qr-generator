@@ -7,6 +7,7 @@ import Script from "next/script";
 import { headers } from "next/headers";
 import LanguageSwitcher from "@/components/language-switcher";
 import PwaControls from "@/components/pwa-controls";
+import SiteFooter from "@/components/site-footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://qrfree.io.vn"),
@@ -154,6 +155,7 @@ export default async function RootLayout({
           <LanguageSwitcher />
         </div>
         {children}
+        <SiteFooter />
 
         <Analytics />
         <SpeedInsights />

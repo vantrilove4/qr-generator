@@ -16,8 +16,8 @@ const origin = "https://qrfree.io.vn";
 
 const staticMetadata: Record<string, { title: string; description: string }> = {
   "": {
-    title: "Free QR Code Generator and Scanner",
-    description: "Create static QR Codes for links, text, Wi-Fi, contacts, and wallet addresses. Customize, download, and scan QR Codes online for free.",
+    title: "QR Code Generator, Scanner & Link Shortener | QRFree",
+    description: "Create free QR Codes for websites, Wi-Fi, text, and contacts. Scan with a camera, image, or screen, and shorten links without signing up.",
   },
   generate: {
     title: "Free QR Code Generator",
@@ -32,8 +32,8 @@ const staticMetadata: Record<string, { title: string; description: string }> = {
     description: "Turn a long URL into a short, shareable link for free. No account required. Create a link for sharing or use it in a QR Code.",
   },
   blog: {
-    title: "QR Code Guides and Tutorials",
-    description: "Practical guides to creating and scanning QR Codes, Wi-Fi sharing, QR security, and common use cases.",
+    title: "QR Code and Link Shortening Guides",
+    description: "Practical guides to creating and scanning QR Codes, shortening URLs, link safety, and common use cases.",
   },
   about: { title: "About QRFree", description: "Learn about QRFree's free online QR Code generator and scanner." },
   contact: { title: "Contact QRFree", description: "Contact QRFree for support, bug reports, or suggestions." },

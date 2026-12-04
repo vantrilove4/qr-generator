@@ -19,10 +19,15 @@ const vietnamesePosts = [
   { title: "Cách tạo mã QR cho file PDF", description: "Tạo QR cho link PDF, thiết lập quyền xem và giữ đường dẫn ổn định.", href: "/blog/cach-tao-ma-qr-pdf", category: "PDF QR", topic: "Tạo QR", time: "5 phút đọc" },
   { title: "Cách tạo mã QR danh thiếp (vCard)", description: "Chia sẻ tên và số điện thoại; thử lưu liên hệ trước khi in danh thiếp.", href: "/blog/cach-tao-ma-qr-danh-thiep-vcard", category: "vCard", topic: "Tạo QR", time: "6 phút đọc" },
   { title: "Những lỗi thường gặp khi quét mã QR", description: "Cách xử lý khi camera không nhận mã hoặc ảnh QR khó đọc.", href: "/blog/nhung-loi-thuong-gap-khi-quet-ma-qr", category: "QR Scanner", topic: "Quét QR", time: "6 phút đọc" },
+  { title: "Rút gọn link là gì? Cách hoạt động và khi nào nên dùng", description: "Tìm hiểu chuyển hướng URL, lợi ích, giới hạn và cách chọn dịch vụ rút gọn link.", href: "/blog/rut-gon-link-la-gi", category: "Rút gọn link", topic: "Rút gọn link", time: "6 phút đọc" },
+  { title: "Cách rút gọn link miễn phí và kiểm tra trước khi chia sẻ", description: "Các bước tạo URL ngắn, giữ tham số cần thiết và thử link trước khi dùng.", href: "/blog/cach-rut-gon-link", category: "Hướng dẫn link", topic: "Rút gọn link", time: "5 phút đọc" },
+  { title: "Có nên rút gọn link trước khi tạo mã QR?", description: "Khi nào dùng URL ngắn trong QR và cách kiểm tra mã trước khi in.", href: "/blog/rut-gon-link-cho-ma-qr", category: "QR và link ngắn", topic: "Rút gọn link", time: "6 phút đọc" },
+  { title: "Link rút gọn có an toàn không? Cách kiểm tra trước khi nhấp", description: "Nhận diện link đáng ngờ và kiểm tra đích đến trước khi mở hoặc quét QR.", href: "/blog/link-rut-gon-co-an-toan-khong", category: "Bảo mật link", topic: "Rút gọn link", time: "7 phút đọc" },
+  { title: "Link rút gọn có hết hạn không? Phân biệt hết hạn và đổi đích", description: "Hiểu thời hạn link, khả năng đổi URL đích và cách quản lý mã QR đã in.", href: "/blog/link-rut-gon-co-het-han-khong", category: "Rút gọn link", topic: "Rút gọn link", time: "6 phút đọc" },
 ];
 
-const topicsVi = ["Tất cả", "Tạo QR", "Quét QR", "Kiến thức QR", "Bảo mật"];
-const englishTopics = ["All", "Create QR", "Scan QR", "QR basics", "Security"];
+const topicsVi = ["Tất cả", "Tạo QR", "Quét QR", "Kiến thức QR", "Bảo mật", "Rút gọn link"];
+const englishTopics = ["All", "Create QR", "Scan QR", "QR basics", "Security", "Short links"];
 
 export default function BlogIndex() {
   const isEnglish = (usePathname() || "").startsWith("/en");
@@ -32,7 +37,7 @@ export default function BlogIndex() {
         description: post.description,
         href: `/en/blog/${post.slug}`,
         category: post.category,
-        topic: post.category === "Security" ? "Security" : post.category === "QR basics" ? "QR basics" : post.category === "QR scanner" ? "Scan QR" : "Create QR",
+        topic: post.category === "Security" ? "Security" : post.category === "QR basics" ? "QR basics" : post.category === "QR scanner" ? "Scan QR" : post.category === "Link shortener" ? "Short links" : "Create QR",
         time: post.readTime,
       }))
     : vietnamesePosts, [isEnglish]);
@@ -63,14 +68,15 @@ export default function BlogIndex() {
           <nav aria-label={isEnglish ? "Main navigation" : "Điều hướng chính"} className="hidden items-center gap-6 text-sm font-medium text-slate-300 sm:flex">
             <Link href={isEnglish ? "/en/generate" : "/generate"} className="hover:text-white">{isEnglish ? "Create QR" : "Tạo QR"}</Link>
             <Link href={isEnglish ? "/en/scan" : "/scan"} className="hover:text-white">{isEnglish ? "Scan QR" : "Quét QR"}</Link>
+            <Link href={isEnglish ? "/en/shorten" : "/shorten"} className="hover:text-white">{isEnglish ? "Shorten link" : "Rút gọn link"}</Link>
           </nav>
           <Link href={isEnglish ? "/en/generate" : "/generate"} className="rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300">{isEnglish ? "Create QR Code" : "Tạo mã QR"}</Link>
         </header>
 
         <section className="mx-auto max-w-7xl px-5 pb-10 pt-10 sm:px-8 sm:pt-14">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-cyan-300">QRFree Blog</p>
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">{isEnglish ? <>QR Code <span className="text-cyan-400">guides</span></> : <>Kiến thức về <span className="text-cyan-400">mã QR</span></>}</h1>
-          <p className="mt-4 max-w-2xl leading-7 text-slate-300">{isEnglish ? "Guides to creating and scanning QR Codes, security, and practical ways to use them." : "Hướng dẫn tạo và quét mã QR, cùng những lưu ý về bảo mật và cách sử dụng trong đời sống."}</p>
+          <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">{isEnglish ? <>QR Code and link <span className="text-cyan-400">guides</span></> : <>Kiến thức về <span className="text-cyan-400">QR và link ngắn</span></>}</h1>
+          <p className="mt-4 max-w-2xl leading-7 text-slate-300">{isEnglish ? "Guides to QR Codes, short links, online safety, and practical ways to use these tools." : "Hướng dẫn tạo, quét mã QR, rút gọn link và sử dụng các công cụ an toàn, hiệu quả."}</p>
         </section>
 
         <section className="mx-auto max-w-7xl px-5 pb-8 sm:px-8" aria-label={isEnglish ? "Search and filter articles" : "Tìm và lọc bài viết"}>
@@ -125,21 +131,16 @@ export default function BlogIndex() {
 
         <section className="mx-auto max-w-5xl px-5 pb-20 sm:px-8">
           <div className="rounded-3xl border border-cyan-400/20 bg-cyan-400/10 p-7 text-center sm:p-10">
-            <h2 className="text-2xl font-bold sm:text-3xl">{isEnglish ? "Ready to make a QR Code?" : "Bạn đã sẵn sàng tạo mã QR?"}</h2>
-            <p className="mt-3 text-slate-300">{isEnglish ? "Create or scan a QR Code for free in your browser." : "Dùng công cụ tạo hoặc quét QR miễn phí ngay trên trình duyệt."}</p>
+            <h2 className="text-2xl font-bold sm:text-3xl">{isEnglish ? "Ready to use a QR or link tool?" : "Bạn cần tạo QR hay rút gọn link?"}</h2>
+            <p className="mt-3 text-slate-300">{isEnglish ? "Create or scan a QR Code, or make a short link for free in your browser." : "Tạo hoặc quét mã QR, hay rút gọn link miễn phí ngay trên trình duyệt."}</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link href={isEnglish ? "/en/generate" : "/generate"} className="rounded-xl bg-cyan-400 px-5 py-3 font-bold text-slate-950 transition hover:bg-cyan-300">{isEnglish ? "Create QR Code" : "Tạo mã QR"}</Link>
               <Link href={isEnglish ? "/en/scan" : "/scan"} className="rounded-xl border border-cyan-300/30 px-5 py-3 font-bold text-white transition hover:bg-white/5">{isEnglish ? "Scan QR Code" : "Quét mã QR"}</Link>
+              <Link href={isEnglish ? "/en/shorten" : "/shorten"} className="rounded-xl border border-violet-300/40 px-5 py-3 font-bold text-white transition hover:bg-white/5">{isEnglish ? "Shorten a link" : "Rút gọn link"}</Link>
             </div>
           </div>
         </section>
 
-        <footer className="border-t border-slate-800 py-8 text-center text-sm text-slate-500">
-          <p>© 2026 QRFree.io.vn · {isEnglish ? "QR Code blog" : "Blog về mã QR"}</p>
-          <nav aria-label={isEnglish ? "Additional links" : "Liên kết bổ sung"} className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2">
-            <Link href={isEnglish ? "/en" : "/"}>{isEnglish ? "Home" : "Trang chủ"}</Link><Link href={isEnglish ? "/en/generate" : "/generate"}>{isEnglish ? "Create QR" : "Tạo QR"}</Link><Link href={isEnglish ? "/en/scan" : "/scan"}>{isEnglish ? "Scan QR" : "Quét QR"}</Link><Link href={isEnglish ? "/en/contact" : "/contact"}>{isEnglish ? "Contact" : "Liên hệ"}</Link>
-          </nav>
-        </footer>
       </div>
     </main>
   );

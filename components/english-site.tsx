@@ -171,58 +171,171 @@ export const englishPosts: EnglishPost[] = [
       { question: "Can I scan a QR Code from a screenshot?", answer: "Yes. Upload or paste the screenshot into an image-capable scanner and select the code if needed." },
     ],
   },
+  {
+    slug: "rut-gon-link-la-gi", title: "What Is a URL Shortener? How Short Links Work", description: "Learn how URL shorteners redirect visitors, when to use short links, and what limitations to check first.", category: "Link shortener", readTime: "6 min read",
+    intro: "A short link is a compact address that points to another URL. When someone opens it, the short-link service looks up the saved destination and redirects the browser. This makes an address easier to share, but adds a dependency on the redirect service.",
+    sections: [
+      { heading: "How is a short link different from the original URL?", body: "The original URL may contain a domain, path, and campaign parameters. A shortener creates a compact identifier and stores its mapping to the destination. The visitor shares the compact address, while the destination page and its access rules remain unchanged." },
+      { heading: "What happens when someone opens one?", body: "The service saves the destination when the link is created. Later, a request to the short URL looks up that destination and returns a redirect. If the service or mapping stops working, the short link can fail even when the original page is still online." },
+      { heading: "When are short links useful?", body: "They can save space in messages, printed materials, presentations, and QR Codes. A shorter URL may encode less data in a QR symbol, although contrast, print size, quiet zone, and image quality still affect scanning. Always test the final code." },
+      { heading: "What should you check before choosing a service?", body: "Short links can hide the destination from someone looking at the address. They also rely on the provider staying available. QRFree links do not expire automatically, but the current tool does not let you edit a destination, set a custom alias, or manage a list of your links. Keep a copy of both URLs." },
+    ],
+    faq: [
+      { question: "Does shortening a URL change the destination page?", answer: "No. The short URL redirects to the destination you entered; the destination controls its own content and access permissions." },
+      { question: "Do short links automatically improve SEO rankings?", answer: "No ranking improvement is guaranteed. Short links mainly help with sharing and redirects; use useful content, canonical URLs, and relevant internal links for SEO." },
+      { question: "Can I edit a QRFree destination after creating a short link?", answer: "The current QRFree tool does not support editing the destination. Create a new short link if you need a different URL." },
+    ],
+  },
+  {
+    slug: "cach-rut-gon-link", title: "How to Shorten a URL for Free and Test It Before Sharing", description: "Shorten a URL, preserve campaign parameters, test the redirect, and use the result in a QR Code.", category: "Link shortener", readTime: "5 min read",
+    intro: "Shortening a URL takes only a few steps, but checking the destination first helps prevent broken links and lost campaign parameters. Use this workflow for public websites, product pages, documents, or event links.",
+    sections: [
+      { heading: "Step 1: Prepare the destination URL", body: "Open the page you want to share and copy its full address. Keep required UTM or campaign parameters. Test access in a private window or on a device that is not signed in, especially for documents or restricted pages." },
+      { heading: "Step 2: Create and copy the short link", body: "Open QRFree's link shortener, paste the URL, and select Shorten link. Copy the result with the button. No account is required. A link created on localhost only works on that local machine; use the deployed website to create a public URL." },
+      { heading: "Step 3: Open the result before publishing", body: "Paste the short URL into a browser or test it on another device. Confirm that it reaches the intended page and that campaign parameters remain present in the final URL. The current tool cannot edit an existing destination, so create a replacement if the URL is wrong." },
+      { heading: "Use it in a QR Code", body: "After testing, paste the short URL into the QR generator, download the image, and scan it from another phone. For print, test a sample at the intended size and save the original URL alongside the short link. QRFree does not currently provide a personal link-management list." },
+    ],
+    faq: [
+      { question: "Do I need to install an app to shorten a URL?", answer: "No. Use the browser tool. An Internet connection is required to save and redirect a short link." },
+      { question: "Will a short link preserve UTM parameters?", answer: "If the URL you enter contains UTM parameters, they should remain in the destination. Open the short link and confirm the final URL before sharing." },
+      { question: "Can I correct a link after creating it?", answer: "The current tool does not edit saved destinations. Create a new short link with the correct URL and replace the old one wherever you shared it." },
+    ],
+  },
+  {
+    slug: "rut-gon-link-cho-ma-qr", title: "Should You Shorten a Link Before Making a QR Code?", description: "When to use a short URL in a QR Code, how it affects data density, and how to test the printed result.", category: "Link shortener", readTime: "6 min read",
+    intro: "If a destination URL is long, you may consider shortening it before generating a QR Code. This can reduce the amount of encoded data in some cases, but it does not automatically make a static QR Code editable. Understand the trade-offs before printing.",
+    sections: [
+      { heading: "How the URL affects a QR symbol", body: "A QR Code stores content as square modules. A longer URL usually contains more data and may require a larger QR version or a denser pattern, depending on encoding. A shorter URL can reduce data, but print quality, contrast, quiet zones, size, and camera conditions still matter." },
+      { heading: "A short link is not automatically a dynamic QR Code", body: "A static QR Code can contain a short URL. Scanning it opens that URL, and the short-link service redirects to the original destination. Some platforms let owners edit destinations later, but that is a separate feature. QRFree currently does not let you edit a saved destination." },
+      { heading: "A workflow for QR Codes with short links", body: "Prepare a public destination and check permissions. Create a short link, open it to verify the destination, then paste it into the QR generator. Download the code and test it on another phone. For menus, packaging, or signs, print a sample and scan it under real conditions." },
+      { heading: "When to use the original URL instead", body: "Use the original URL when it is already short, when the destination domain should be visible, or when users need to inspect the address. A short link adds a redirect dependency; record the original URL and check that the short-link service remains available." },
+    ],
+    faq: [
+      { question: "Does a short URL always make a QR Code easier to scan?", answer: "No. It may reduce encoded data, but size, contrast, quiet zone, print quality, and camera conditions still matter." },
+      { question: "Can I change the destination after printing a QRFree code?", answer: "The current QRFree shortener does not support editing the destination. A changed destination requires a new short link and an updated QR image." },
+      { question: "Can I put the original URL directly into a QR Code?", answer: "Yes. Use the original URL if it is short enough or if you want the destination domain to be visible to scanners." },
+    ],
+  },
+  {
+    slug: "link-rut-gon-co-an-toan-khong", title: "Are Shortened URLs Safe? How to Check Before Clicking", description: "Understand what short links hide, spot suspicious messages, and reduce risk before opening a link or QR Code.", category: "Link shortener", readTime: "7 min read",
+    intro: "A short link is not automatically safe or unsafe. It is a redirect, and the destination may be difficult to identify from the short address alone. Check who sent it, inspect the domain, and verify the page before signing in or sharing personal information.",
+    sections: [
+      { heading: "Why should short links be checked?", body: "A compact address may not reveal the final domain or path. Attackers can use redirects to send people to fake sign-in pages, unwanted downloads, or requests for sensitive data. QR Codes can contain the same kinds of URLs." },
+      { heading: "Steps to check a link before opening it", body: "Confirm that you expected the message and trust its sender. Look closely at the short domain. Be cautious of urgent claims such as an account being locked. After opening a page, inspect the address bar before entering credentials or paying; HTTPS alone does not prove a site is genuine.", bullets: ["Do not enter a password, one-time code, or bank details just because a QR page asks for them.", "Avoid opening unexpected downloads from a redirect.", "If unsure, confirm the message with the sender through another channel."] },
+      { heading: "If you are creating a short link", body: "Use the tool for transparent content you are allowed to share. Open the result on another device, check its destination, and keep a copy of the original URL. QRFree redirects to the URL entered by the creator; it does not verify site ownership or certify the destination as safe. Anyone with the link can open it." },
+      { heading: "When should you ignore a link?", body: "Ignore links from unknown sources, unexpected domains, high-pressure messages, or pages requesting secrets they do not need. If you already entered a password on a suspicious page, go to the official service directly and follow its security instructions." },
+    ],
+    faq: [
+      { question: "Can I know the final URL just by looking at a short link?", answer: "Usually not. Only open links from trusted sources, inspect the address after redirection, and avoid entering sensitive data when uncertain." },
+      { question: "Does QRFree scan links for malware?", answer: "No. The shortener redirects to the URL provided; it does not verify the site or guarantee that it is safe." },
+      { question: "Is scanning a QR Code safer than clicking a link?", answer: "Not necessarily. A QR Code can contain a harmful URL like any other link. Review the address before opening it." },
+    ],
+  },
+  {
+    slug: "link-rut-gon-co-het-han-khong", title: "Do Shortened Links Expire? Expiration vs. Changing a Destination", description: "Learn why short links expire, how destination editing differs, and how to maintain QR Codes already in print.", category: "Link shortener", readTime: "6 min read",
+    intro: "There is no universal expiration rule: links may expire based on a setting, subscription, or provider policy. Also distinguish a link staying active from the ability to change its destination; these are separate features.",
+    sections: [
+      { heading: "What is the difference between expiration and editing?", body: "Expiration determines how long a service resolves a short URL. Destination editing changes where that identifier sends visitors. A service might keep a link active but not let its owner edit the destination, or allow editing while still applying an expiration date." },
+      { heading: "What can make a short link stop working?", body: "The original page can be removed, its permissions can change, or it can move to another URL. The short-link provider can also change its policy or stop operating. A short link is not a backup copy of the original page." },
+      { heading: "How to maintain links used long term", body: "Save the original and shortened URLs in a project record. Note where QR Codes are placed, who maintains them, and when they were last checked. Test the redirect on a device that is not signed in. QRFree links do not expire automatically, but the current tool has no link dashboard or destination-editing feature." },
+      { heading: "Choose a service based on how long you will use it", body: "A one-time message may need little management. A menu, product label, course handout, or sign should prompt you to check editing, reporting, backup, and retention policies before printing. If a destination changes, QRFree requires a new short link and a replacement QR image." },
+    ],
+    faq: [
+      { question: "Do QRFree short links have an expiration date?", answer: "They do not expire automatically at present, but still depend on the short-link service and destination remaining available." },
+      { question: "Does no automatic expiry mean a link is guaranteed forever?", answer: "No. It means there is no automatic timer currently; it is not a guarantee that the service will operate forever." },
+      { question: "Can I keep the same QR image and change the website it opens?", answer: "QRFree currently does not let you edit the saved destination. Create a new short link and replace the QR image and any copies already in use." },
+    ],
+  },
 ];
 
 const origin = "https://qrfree.io.vn";
 
 export function EnglishHome() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#020617] text-white">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden"><div className="absolute left-1/2 top-[-180px] h-[620px] w-[620px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-3xl" /></div>
-      <div className="relative z-10">
-        <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8 sm:py-5">
-          <Link href="/en" className="flex items-center gap-3" aria-label="QRFree home"><img src="/makeqr.png" alt="" width={44} height={44} className="h-11 w-11 rounded-xl object-cover" /><span className="text-xl font-extrabold">QR<span className="text-cyan-400">Free</span></span></Link>
-          <nav aria-label="Main navigation" className="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex"><Link href="/en/generate">Create QR</Link><Link href="/en/scan">Scan QR</Link><Link href="/en/shorten">Shorten link</Link><Link href="/en/blog">Blog</Link></nav>
-          <Link href="/en/generate" className="rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-bold text-slate-950">Get started <ArrowRight size={16} className="ml-1 inline" /></Link>
-        </header>
-        <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:grid-cols-2 lg:gap-16">
+    <main className="min-h-screen bg-slate-50 text-slate-950">
+      <header className="bg-slate-950 text-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+          <Link href="/en" className="flex shrink-0 items-center gap-3" aria-label="QRFree home"><img src="/makeqr.png" alt="" width={42} height={42} className="h-10 w-10 rounded-xl object-cover" /><span className="text-xl font-extrabold tracking-tight">QR<span className="text-cyan-400">Free</span></span></Link>
+          <nav aria-label="Main navigation" className="hidden items-center gap-6 text-sm font-medium text-slate-300 lg:flex"><Link href="/en/generate" className="hover:text-white">Create QR</Link><Link href="/en/scan" className="hover:text-white">Scan QR</Link><Link href="/en/shorten" className="hover:text-white">Shorten link</Link><Link href="/en/blog" className="hover:text-white">QR guides</Link></nav>
+          <Link href="/en/generate" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 sm:px-5">Get started free <ArrowRight size={16} /></Link>
+        </div>
+      </header>
+
+      <section className="relative isolate overflow-hidden bg-slate-950 text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"><div className="absolute -left-32 top-0 h-[28rem] w-[28rem] rounded-full bg-cyan-500/15 blur-3xl" /><div className="absolute -right-20 bottom-0 h-[24rem] w-[24rem] rounded-full bg-indigo-500/15 blur-3xl" /></div>
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-24">
           <div>
-            <p className="inline-flex rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">Free QR tools</p>
-            <h1 className="mt-5 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">Create and scan<span className="mt-1 block text-cyan-400">QR Codes with ease</span></h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">Create QR Codes for websites, Wi-Fi, text, contacts, and crypto wallets. Scan with your camera, upload an image, or paste a copied picture.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link href="/en/generate" className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3.5 font-bold text-slate-950"><QrCode size={19} /> Create a QR Code</Link><Link href="/en/scan" className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-white/5 px-6 py-3.5 font-semibold"><ScanLine size={19} /> Scan a QR Code</Link></div>
-            <div className="mt-7 flex flex-wrap gap-5 text-sm text-slate-400"><span>✓ Free to use</span><span>✓ No sign-up required</span><span>✓ Works in your browser</span></div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3.5 py-2 text-sm font-semibold text-cyan-200"><ShieldCheck size={16} /> Free tools · No account required</p>
+            <h1 className="mt-6 max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">Create QR Codes, scan them<span className="mt-2 block text-cyan-300">and shorten links</span></h1>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">Create QR Codes for websites, Wi-Fi, text, and contacts; scan with a camera, image, or screen; and shorten URLs for easier sharing.</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link href="/en/generate" className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3.5 font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:-translate-y-0.5 hover:bg-cyan-300"><QrCode size={19} /> Create a free QR Code</Link>
+              <Link href="/en/shorten" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 font-semibold text-white transition hover:border-white/40 hover:bg-white/10"><Link2 size={18} /> Shorten a link</Link>
+            </div>
+            <p className="mt-5 text-sm text-slate-400">Need to read a code? <Link href="/en/scan" className="font-semibold text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 hover:text-white">Open the QR scanner</Link></p>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-5 text-sm text-slate-300"><span>✓ QR data processed in your browser</span><span>✓ Customize colors, logos, and frames</span><span>✓ Create QR Codes offline</span></div>
           </div>
-          <div className="mx-auto w-full max-w-md rounded-[2rem] border border-cyan-400/20 bg-white/[0.04] p-5 shadow-2xl"><div className="rounded-3xl bg-white p-5 text-slate-900"><div className="flex items-center justify-between"><div><p className="font-bold">Static QR Code</p><p className="mt-1 text-xs text-slate-500">Ready to scan</p></div><span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Preview</span></div><img src="/qr-demo.png" alt="Example QR Code generated with QRFree" className="mx-auto mt-4 aspect-square w-full max-w-[320px] rounded-xl object-contain" /><div className="mt-4 flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-600"><ShieldCheck size={16} className="text-emerald-600" /> Create and read codes in your browser</div></div></div>
-        </section>
-        <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8"><h2 className="mb-6 text-2xl font-bold sm:text-3xl">What would you like to do?</h2><div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <Link href="/en/generate" className="rounded-3xl border border-cyan-400/20 bg-white/[0.04] p-7"><QrCode size={26} className="text-cyan-300"/><h3 className="mt-4 text-xl font-bold">Create a QR Code</h3><p className="mt-2 leading-7 text-slate-300">Make a code for a URL, Wi-Fi network, text, contact, or wallet. Customize its colors, add a logo, and download PNG or PDF.</p></Link>
-          <Link href="/en/scan" className="rounded-3xl border border-blue-400/20 bg-white/[0.04] p-7"><ScanLine size={26} className="text-blue-300"/><h3 className="mt-4 text-xl font-bold">Scan a QR Code</h3><p className="mt-2 leading-7 text-slate-300">Scan with your camera, upload an image, select an area of your screen, or paste a QR image from the clipboard.</p></Link>
-          <Link href="/en/shorten" className="rounded-3xl border border-violet-400/20 bg-white/[0.04] p-7"><Link2 size={26} className="text-violet-300"/><h3 className="mt-4 text-xl font-bold">Shorten a link</h3><p className="mt-2 leading-7 text-slate-300">Create a short link for free to share easily or add to a QR Code. No sign-in required.</p></Link>
-        </div></section>
-        <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20">
-          <div className="relative overflow-hidden rounded-3xl border border-emerald-300/20 bg-gradient-to-br from-emerald-400/10 via-cyan-400/[0.06] to-blue-500/10 p-6 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-8">
-            <div aria-hidden="true" className="absolute -right-12 -top-16 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl" />
-            <div className="relative flex items-start gap-4 sm:gap-5">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-emerald-300/20 bg-emerald-300/10 text-emerald-300 sm:h-14 sm:w-14"><WifiOff size={25} /></div>
-              <div className="max-w-3xl">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">Works offline</p>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Create QR Codes even without a connection</h2>
-                <p className="mt-3 leading-7 text-slate-300">Open the QR generator while online so it can be saved on your device. You can then create and download QR Codes offline. If you installed QRFree, choose “Open QR Generator” when the offline screen appears.</p>
-                <p className="mt-2 text-sm leading-6 text-slate-400">Usage counters need an Internet connection; QR content is processed on your device.</p>
+
+          <div className="mx-auto w-full max-w-lg">
+            <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-3 shadow-2xl shadow-black/20 backdrop-blur sm:p-5">
+              <div className="rounded-3xl bg-white p-5 text-slate-900 shadow-xl sm:p-7">
+                <div className="flex items-start justify-between gap-4"><div><p className="text-sm font-bold">Static QR Code</p><p className="mt-1 text-sm text-slate-500">One code, many ways to use it</p></div><span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">Ready to scan</span></div>
+                <img src="/qr-demo.png" alt="Example QR Code created with QRFree" width={320} height={320} fetchPriority="high" className="mx-auto mt-4 aspect-square w-full max-w-[320px] rounded-2xl object-contain" />
+                <div className="mt-4 grid gap-2 sm:grid-cols-3"><div className="rounded-xl bg-cyan-50 px-3 py-2.5 text-center text-xs font-semibold text-cyan-900">Links & websites</div><div className="rounded-xl bg-blue-50 px-3 py-2.5 text-center text-xs font-semibold text-blue-900">Wi-Fi & text</div><div className="rounded-xl bg-violet-50 px-3 py-2.5 text-center text-xs font-semibold text-violet-900">Contacts</div></div>
               </div>
             </div>
-            <Link href="/en/generate" className="relative mt-6 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/10 px-5 py-3 text-sm font-bold text-emerald-100 transition hover:bg-emerald-300/20 lg:mt-0">Open QR Generator <ArrowRight size={16} /></Link>
           </div>
-        </section>
-        <footer className="border-t border-slate-800 px-5 py-8 text-center text-sm text-slate-500"><p>© 2026 QRFree.io.vn · Free QR Code tools</p><nav aria-label="Additional links" className="mt-4 flex flex-wrap justify-center gap-5"><Link href="/en/about">About</Link><Link href="/en/contact">Contact</Link><Link href="/en/privacy">Privacy</Link><Link href="/en/terms">Terms</Link><Link href="/en/blog">Blog</Link><Link href="/en/shorten">Shorten link</Link></nav></footer>
-      </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="tools-heading-en" className="bg-white px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto mb-9 max-w-2xl text-center"><p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-700">QRFree tools</p><h2 id="tools-heading-en" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Everything you need for QR Codes and links</h2><p className="mt-4 leading-7 text-slate-600">Choose a tool, use it in your browser, and get started without an account.</p></div>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <Link href="/en/generate" className="group flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg sm:p-7"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-100 text-cyan-800"><QrCode size={24} /></span><h3 className="mt-5 text-xl font-bold tracking-tight">Free QR Code generator</h3><p className="mt-3 flex-1 leading-7 text-slate-600">Create codes for URLs, Wi-Fi, text, contacts, or wallets. Customize colors, add a logo or frame, and download PNG or PDF.</p><span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-cyan-800">Create a QR Code <ArrowRight size={16} className="transition group-hover:translate-x-1" /></span></Link>
+            <Link href="/en/scan" className="group flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg sm:p-7"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-800"><ScanLine size={24} /></span><h3 className="mt-5 text-xl font-bold tracking-tight">Online QR Code scanner</h3><p className="mt-3 flex-1 leading-7 text-slate-600">Scan with your camera, upload an image, paste a copied picture, or select the QR area on your screen.</p><span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-blue-800">Scan a QR Code <ArrowRight size={16} className="transition group-hover:translate-x-1" /></span></Link>
+            <Link href="/en/shorten" className="group flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-violet-300 hover:shadow-lg sm:p-7"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-800"><Link2 size={24} /></span><h3 className="mt-5 text-xl font-bold tracking-tight">Free link shortener</h3><p className="mt-3 flex-1 leading-7 text-slate-600">Make a shorter URL to share or use in a QR Code. No sign-in required; links do not expire automatically.</p><span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-violet-800">Shorten a link <ArrowRight size={16} className="transition group-hover:translate-x-1" /></span></Link>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="create-qr-heading-en" className="px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="lg:sticky lg:top-10"><p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-800">Get started in a few steps</p><h2 id="create-qr-heading-en" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">How to create a free QR Code</h2><p className="mt-4 leading-7 text-slate-600">Choose what to encode, customize the design, then download and scan the code before sharing.</p><Link href="/en/generate" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-3 font-bold text-white transition hover:bg-slate-800">Open the QR generator <ArrowRight size={16} /></Link></div>
+          <ol className="grid gap-4 sm:grid-cols-3">
+            <li className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"><span className="text-sm font-extrabold text-cyan-700">01</span><h3 className="mt-3 text-lg font-bold">Enter your content</h3><p className="mt-2 text-sm leading-6 text-slate-600">Use a URL, Wi-Fi details, text, contact information, or a wallet address.</p></li>
+            <li className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"><span className="text-sm font-extrabold text-cyan-700">02</span><h3 className="mt-3 text-lg font-bold">Customize the code</h3><p className="mt-2 text-sm leading-6 text-slate-600">Choose colors, add a logo, and select a frame to fit your use case.</p></li>
+            <li className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"><span className="text-sm font-extrabold text-cyan-700">03</span><h3 className="mt-3 text-lg font-bold">Download and scan</h3><p className="mt-2 text-sm leading-6 text-slate-600">Download PNG or PDF, then scan the result before printing or sharing.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="px-5 pb-16 sm:px-8 sm:pb-20"><div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-cyan-50 p-6 sm:p-9 lg:flex lg:items-center lg:justify-between lg:gap-10"><div aria-hidden="true" className="absolute -right-12 -top-16 h-56 w-56 rounded-full bg-violet-300/20 blur-3xl" /><div className="relative flex items-start gap-4 sm:gap-5"><div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-violet-100 text-violet-800 sm:h-14 sm:w-14"><Link2 size={25} /></div><div className="max-w-3xl"><p className="text-sm font-bold text-violet-800">Share with a shorter URL</p><h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Shorten a link to share or add to a QR Code</h2><p className="mt-3 leading-7 text-slate-600">Create a short link without signing in. The destination is stored so redirects keep working. Links do not expire automatically, and their destination cannot currently be edited after creation.</p></div></div><Link href="/en/shorten" className="relative mt-6 inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-violet-700 px-5 py-3 font-bold text-white transition hover:bg-violet-800 lg:mt-0">Shorten a link for free <ArrowRight size={16} /></Link></div></section>
+
+      <section className="bg-emerald-950 px-5 py-14 text-white sm:px-8 sm:py-16"><div className="mx-auto flex max-w-7xl flex-col gap-7 lg:flex-row lg:items-center lg:justify-between"><div className="flex items-start gap-4 sm:gap-5"><div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-emerald-200/20 bg-emerald-200/10 text-emerald-200"><WifiOff size={24} /></div><div className="max-w-3xl"><p className="text-sm font-bold uppercase tracking-[0.12em] text-emerald-200">Offline support</p><h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Create and download QR Codes without a connection</h2><p className="mt-3 leading-7 text-emerald-50/80">Open the QR generator while online so it is saved on your device. You can then create and download QR Codes offline. Link shortening and usage counters need an Internet connection.</p></div></div><Link href="/en/generate" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-200/30 bg-emerald-200/10 px-5 py-3 font-bold text-emerald-50 transition hover:bg-emerald-200/20">Create a QR Code offline <ArrowRight size={16} /></Link></div></section>
+
+      <section aria-labelledby="guides-heading-en" className="bg-white px-5 py-16 sm:px-8 sm:py-20"><div className="mx-auto max-w-7xl"><div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-700">Learn more</p><h2 id="guides-heading-en" className="mt-2 text-3xl font-extrabold tracking-tight">QR Code guides and tips</h2></div><Link href="/en/blog" className="inline-flex items-center gap-2 text-sm font-bold text-cyan-800 hover:text-cyan-950">Browse all guides <ArrowRight size={16} /></Link></div><div className="mt-7 grid gap-4 md:grid-cols-3">
+        <Link href="/en/blog/qrcode-la-gi" className="group rounded-2xl border border-slate-200 p-5 transition hover:border-cyan-300 hover:bg-cyan-50/50"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">QR basics</span><h3 className="mt-3 font-bold leading-6 text-slate-900 group-hover:text-cyan-800">What is a QR Code and how does it work?</h3><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan-800">Read the guide <ArrowRight size={15} /></span></Link>
+        <Link href="/en/blog/cach-tao-ma-qr-wifi" className="group rounded-2xl border border-slate-200 p-5 transition hover:border-cyan-300 hover:bg-cyan-50/50"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">How-to</span><h3 className="mt-3 font-bold leading-6 text-slate-900 group-hover:text-cyan-800">How to create a Wi-Fi QR Code</h3><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan-800">Read the guide <ArrowRight size={15} /></span></Link>
+        <Link href="/en/blog/rut-gon-link-cho-ma-qr" className="group rounded-2xl border border-slate-200 p-5 transition hover:border-cyan-300 hover:bg-cyan-50/50"><span className="text-xs font-bold uppercase tracking-wide text-slate-500">Links & QR</span><h3 className="mt-3 font-bold leading-6 text-slate-900 group-hover:text-cyan-800">Should you shorten a link before making a QR Code?</h3><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan-800">Read the guide <ArrowRight size={15} /></span></Link>
+      </div></div></section>
+
+      <section aria-labelledby="faq-heading-en" className="px-5 py-16 sm:px-8 sm:py-20"><div className="mx-auto max-w-4xl"><div className="text-center"><p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-800">Frequently asked questions</p><h2 id="faq-heading-en" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Using QRFree</h2></div><div className="mt-8 divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white px-5 sm:px-7">
+        <details className="group py-5"><summary className="cursor-pointer list-none pr-8 font-bold text-slate-900">Is QRFree free to use? Do I need an account?<span aria-hidden="true" className="float-right text-cyan-700 transition group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl leading-7 text-slate-600">QRFree's QR generator, scanner, and link shortener are free to use without creating an account.</p></details>
+        <details className="group py-5"><summary className="cursor-pointer list-none pr-8 font-bold text-slate-900">Can I create QR Codes offline?<span aria-hidden="true" className="float-right text-cyan-700 transition group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl leading-7 text-slate-600">Yes. Open the QR generator while online to save it on your device, then create and download QR Codes offline. Usage counters need an Internet connection.</p></details>
+        <details className="group py-5"><summary className="cursor-pointer list-none pr-8 font-bold text-slate-900">Can I scan a QR Code from an image or my screen?<span aria-hidden="true" className="float-right text-cyan-700 transition group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl leading-7 text-slate-600">Yes. Use the camera, upload an image, paste a copied image, or select the area containing the code on your screen.</p></details>
+        <details className="group py-5"><summary className="cursor-pointer list-none pr-8 font-bold text-slate-900">Can I change or expire a short link?<span aria-hidden="true" className="float-right text-cyan-700 transition group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl leading-7 text-slate-600">Short links do not expire automatically, but their destination cannot currently be edited. Create a new link if the destination changes.</p></details>
+        <details className="group py-5"><summary className="cursor-pointer list-none pr-8 font-bold text-slate-900">What data does QRFree store?<span aria-hidden="true" className="float-right text-cyan-700 transition group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl leading-7 text-slate-600">QR content is processed in your browser. The destination URL for a shortened link is stored on the server so the redirect can work.</p></details>
+      </div></div></section>
+
+      <footer className="bg-slate-950 px-5 py-9 text-center text-sm text-slate-400 sm:px-8"><Link href="/en" className="text-lg font-extrabold text-white">QR<span className="text-cyan-400">Free</span></Link><p className="mt-2">Create QR Codes, scan them, and shorten links for free</p><nav aria-label="Additional links" className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-3"><Link href="/en/generate" className="hover:text-white">Create QR</Link><Link href="/en/scan" className="hover:text-white">Scan QR</Link><Link href="/en/shorten" className="hover:text-white">Shorten link</Link><Link href="/en/blog" className="hover:text-white">Blog</Link><Link href="/en/about" className="hover:text-white">About</Link><Link href="/en/contact" className="hover:text-white">Contact</Link><Link href="/en/privacy" className="hover:text-white">Privacy</Link><Link href="/en/terms" className="hover:text-white">Terms</Link></nav><p className="mt-6 text-xs text-slate-600">© 2026 QRFree.io.vn · Made with ❤️ by TriNguyen</p></footer>
     </main>
   );
 }
 
 export function EnglishBlogArticle({ post }: { post: EnglishPost }) {
   const path = `/en/blog/${post.slug}`;
+  const isLinkArticle = post.category === "Link shortener";
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -240,7 +353,7 @@ export function EnglishBlogArticle({ post }: { post: EnglishPost }) {
       <header className="rounded-3xl border border-cyan-500/20 bg-white/5 p-8"><span className="rounded-full bg-cyan-500/10 px-4 py-1 text-sm text-cyan-300">{post.category}</span><h1 className="mt-6 text-3xl font-extrabold leading-tight sm:text-5xl">{post.title}</h1><div className="mt-5 flex gap-6 text-sm text-slate-400"><span>By QRFree</span><span>{post.readTime}</span></div><p className="mt-6 leading-8 text-slate-300">{post.intro}</p></header>
       <article className="mx-auto mt-10 max-w-3xl space-y-9">{post.sections.map((section) => <section key={section.heading} className="border-b border-white/10 pb-8"><h2 className="mb-4 text-2xl font-bold tracking-tight sm:text-3xl">{section.heading}</h2><p className="leading-8 text-slate-300">{section.body}</p>{section.bullets && <ul className="mt-4 list-disc space-y-2 pl-6 leading-7 text-slate-300">{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}</section>)}</article>
       <section className="mx-auto mt-12 max-w-3xl border-t border-white/10 pt-8"><h2 className="mb-5 text-2xl font-bold">Frequently asked questions</h2><div className="divide-y divide-white/10 rounded-2xl border border-white/10 px-5">{post.faq.map((item) => <details key={item.question} className="group py-4"><summary className="cursor-pointer font-semibold text-slate-100">{item.question}</summary><p className="mt-3 leading-7 text-slate-300">{item.answer}</p></details>)}</div></section>
-      <section className="mx-auto mt-14 max-w-3xl rounded-3xl border border-cyan-500/20 bg-cyan-500/10 p-8 text-center"><h2 className="text-2xl font-bold">Create a QR Code for your own content</h2><p className="mt-3 text-slate-300">Generate a static QR Code in your browser, then scan it before sharing.</p><Link href="/en/generate" className="mt-6 inline-flex rounded-xl bg-cyan-400 px-6 py-3 font-bold text-slate-950">Create a QR Code</Link></section>
+      <section className="mx-auto mt-14 max-w-3xl rounded-3xl border border-cyan-500/20 bg-cyan-500/10 p-8 text-center"><h2 className="text-2xl font-bold">{isLinkArticle ? "Create a short link for your URL" : "Create a QR Code for your own content"}</h2><p className="mt-3 text-slate-300">{isLinkArticle ? "Shorten a URL, test the redirect, and use it for sharing or in a QR Code." : "Generate a static QR Code in your browser, then scan it before sharing."}</p><div className="mt-6 flex flex-wrap justify-center gap-3"><Link href={isLinkArticle ? "/en/shorten" : "/en/generate"} className="rounded-xl bg-cyan-400 px-6 py-3 font-bold text-slate-950">{isLinkArticle ? "Shorten a link" : "Create a QR Code"}</Link>{isLinkArticle && <Link href="/en/generate" className="rounded-xl border border-cyan-300/30 px-6 py-3 font-bold text-white">Create a QR Code</Link>}</div></section>
     </div></main>
   );
 }
