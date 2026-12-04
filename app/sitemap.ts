@@ -7,6 +7,7 @@ const routes = [
 "",
 "/generate",
 "/scan",
+"/shorten",
 "/blog",
 
 
@@ -37,14 +38,14 @@ return routes.flatMap((route) => {
   const enUrl = `${baseUrl}/en${route}`;
   const changeFrequency = route === ""
     ? "daily" as const
-    : route === "/generate" || route === "/scan"
+    : route === "/generate" || route === "/scan" || route === "/shorten"
     ? "weekly" as const
     : route.startsWith("/blog")
     ? "monthly" as const
     : "yearly" as const;
   const priority = route === ""
     ? 1.0
-    : route === "/generate" || route === "/scan"
+    : route === "/generate" || route === "/scan" || route === "/shorten"
     ? 0.95
     : route === "/blog"
     ? 0.9

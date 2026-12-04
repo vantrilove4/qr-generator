@@ -1,7 +1,7 @@
 import Link from "next/link";
 import VisitorCounter from "@/components/VisitorCounter";
 import { createPageMetadata } from "@/lib/seo";
-import { ArrowRight, QrCode, ScanLine, ShieldCheck, WifiOff } from "lucide-react";
+import { ArrowRight, Link2, QrCode, ScanLine, ShieldCheck, WifiOff } from "lucide-react";
 
 export const metadata = createPageMetadata(
   "QRFree - Tạo và quét mã QR miễn phí",
@@ -27,6 +27,7 @@ export default function HomePage() {
           <nav aria-label="Điều hướng chính" className="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
             <Link href="/generate" className="transition hover:text-white">Tạo QR</Link>
             <Link href="/scan" className="transition hover:text-white">Quét QR</Link>
+            <Link href="/shorten" className="transition hover:text-white">Rút gọn link</Link>
             <Link href="/blog" className="transition hover:text-white">Blog</Link>
           </nav>
 
@@ -90,7 +91,7 @@ export default function HomePage() {
             <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Bạn muốn làm gì hôm nay?</h2>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <Link href="/generate" className="group rounded-3xl border border-cyan-400/20 bg-white/[0.04] p-6 transition hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-white/[0.07] sm:p-8">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300"><QrCode size={24} /></div>
               <h3 className="mt-5 text-xl font-bold">Tạo mã QR</h3>
@@ -103,6 +104,13 @@ export default function HomePage() {
               <h3 className="mt-5 text-xl font-bold">Quét mã QR</h3>
               <p className="mt-2 max-w-lg leading-7 text-slate-300">Quét bằng camera, tải ảnh lên, chụp một vùng trên màn hình hoặc dán ảnh QR từ clipboard.</p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-blue-300">Mở công cụ <ArrowRight size={16} className="transition group-hover:translate-x-1" /></span>
+            </Link>
+
+            <Link href="/shorten" className="group rounded-3xl border border-violet-400/20 bg-white/[0.04] p-6 transition hover:-translate-y-1 hover:border-violet-300/50 hover:bg-white/[0.07] sm:p-8">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-400/10 text-violet-300"><Link2 size={24} /></div>
+              <h3 className="mt-5 text-xl font-bold">Rút gọn link</h3>
+              <p className="mt-2 max-w-lg leading-7 text-slate-300">Tạo liên kết ngắn miễn phí để chia sẻ dễ dàng hoặc dùng trong mã QR. Không cần đăng nhập.</p>
+              <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-violet-300">Mở công cụ <ArrowRight size={16} className="transition group-hover:translate-x-1" /></span>
             </Link>
           </div>
         </section>
@@ -137,6 +145,7 @@ export default function HomePage() {
             <Link href="/privacy" className="hover:text-slate-300">Bảo mật</Link>
             <Link href="/terms" className="hover:text-slate-300">Điều khoản</Link>
             <Link href="/blog" className="hover:text-slate-300">Blog</Link>
+            <Link href="/shorten" className="hover:text-slate-300">Rút gọn link</Link>
           </nav>
           <p className="mt-5 text-xs text-slate-600">Made with ❤️ by TriNguyen</p>
           <VisitorCounter />

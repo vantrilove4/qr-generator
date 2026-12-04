@@ -4,6 +4,7 @@ import Link from "next/link";
 import BlogIndex from "@/components/blog-index";
 import QrGenerator from "@/components/qr-generator";
 import QrScanner from "@/components/qr-scanner";
+import LinkShortener from "@/components/link-shortener";
 import {
   EnglishBlogArticle,
   EnglishHome,
@@ -25,6 +26,10 @@ const staticMetadata: Record<string, { title: string; description: string }> = {
   scan: {
     title: "Free Online QR Code Scanner",
     description: "Scan QR Codes with your camera, an uploaded or pasted image, or a selected area of your screen.",
+  },
+  shorten: {
+    title: "Free Link Shortener | QRFree",
+    description: "Turn a long URL into a short, shareable link for free. No account required. Create a link for sharing or use it in a QR Code.",
   },
   blog: {
     title: "QR Code Guides and Tutorials",
@@ -87,6 +92,7 @@ export default async function EnglishRoute({
 
   if (!path) return <EnglishHome />;
   if (path === "generate") return <QrGenerator />;
+  if (path === "shorten") return <LinkShortener />;
   if (path === "blog") return <BlogIndex />;
   if (path.startsWith("blog/")) {
     const post = englishPosts.find((item) => item.slug === path.slice("blog/".length));

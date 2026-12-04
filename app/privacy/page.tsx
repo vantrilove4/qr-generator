@@ -64,6 +64,18 @@ export default function PrivacyPage() {
           <strong>EN:</strong> QR history is stored locally on your browser. We
           do not store QR content on our servers.
         </p>
+
+        <p>
+          <strong>VI:</strong> Nếu bạn dùng công cụ rút gọn link, URL đích sẽ
+          được lưu trong cơ sở dữ liệu để liên kết tiếp tục hoạt động; hệ thống
+          cũng ghi nhận số lượt mở. Link không tự hết hạn.
+        </p>
+
+        <p>
+          <strong>EN:</strong> If you use the link shortener, the destination
+          URL is stored in our database so the link keeps working. We also
+          record its click count. Short links do not expire automatically.
+        </p>
       </section>
 
       <section className="space-y-4">

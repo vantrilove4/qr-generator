@@ -18,6 +18,8 @@ function redirectToLocale(request: NextRequest, pathname: string) {
 
 export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  // Short URLs must resolve identically for visitors in every locale.
+  if (pathname.startsWith("/r/")) return NextResponse.next();
   const isEnglishPath = pathname === "/en" || pathname.startsWith("/en/");
 
   if (isEnglishPath) {
