@@ -7,6 +7,7 @@ import Script from "next/script";
 import { headers } from "next/headers";
 import LanguageSwitcher from "@/components/language-switcher";
 import PwaControls from "@/components/pwa-controls";
+import ToolNavigation from "@/components/tool-navigation";
 import SiteFooter from "@/components/site-footer";
 
 export const metadata: Metadata = {
@@ -152,6 +153,7 @@ export default async function RootLayout({
       <body suppressHydrationWarning>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 pt-3 sm:px-8">
           <PwaControls />
+          <ToolNavigation />
           <LanguageSwitcher />
         </div>
         {children}

@@ -75,12 +75,6 @@ export default function HomePage() {
             <Image src="/makeqr.png" alt="" width={42} height={42} className="h-10 w-10 rounded-xl object-cover" />
             <span className="text-xl font-extrabold tracking-tight">QR<span className="text-cyan-400">Free</span></span>
           </Link>
-          <nav aria-label="Điều hướng chính" className="hidden items-center gap-6 text-sm font-medium text-slate-300 lg:flex">
-            <Link href="/generate" className="transition hover:text-white">Tạo QR</Link>
-            <Link href="/scan" className="transition hover:text-white">Quét QR</Link>
-            <Link href="/shorten" className="transition hover:text-white">Rút gọn link</Link>
-            <Link href="/blog" className="transition hover:text-white">Cẩm nang QR</Link>
-          </nav>
           <Link href="/generate" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 sm:px-5">
             Bắt đầu miễn phí <ArrowRight size={16} />
           </Link>

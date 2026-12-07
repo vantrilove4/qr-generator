@@ -257,7 +257,6 @@ export function EnglishHome() {
       <header className="bg-slate-950 text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <Link href="/en" className="flex shrink-0 items-center gap-3" aria-label="QRFree home"><Image src="/makeqr.png" alt="" width={42} height={42} className="h-10 w-10 rounded-xl object-cover" /><span className="text-xl font-extrabold tracking-tight">QR<span className="text-cyan-400">Free</span></span></Link>
-          <nav aria-label="Main navigation" className="hidden items-center gap-6 text-sm font-medium text-slate-300 lg:flex"><Link href="/en/generate" className="hover:text-white">Create QR</Link><Link href="/en/scan" className="hover:text-white">Scan QR</Link><Link href="/en/shorten" className="hover:text-white">Shorten link</Link><Link href="/en/blog" className="hover:text-white">QR guides</Link></nav>
           <Link href="/en/generate" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 sm:px-5">Get started free <ArrowRight size={16} /></Link>
         </div>
       </header>
