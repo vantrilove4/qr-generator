@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Link2, QrCode, ScanLine, ShieldCheck, WifiOff } from "lucide-react";
 
 export type EnglishPost = {
@@ -255,7 +256,7 @@ export function EnglishHome() {
     <main className="min-h-screen bg-slate-50 text-slate-950">
       <header className="bg-slate-950 text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link href="/en" className="flex shrink-0 items-center gap-3" aria-label="QRFree home"><img src="/makeqr.png" alt="" width={42} height={42} className="h-10 w-10 rounded-xl object-cover" /><span className="text-xl font-extrabold tracking-tight">QR<span className="text-cyan-400">Free</span></span></Link>
+          <Link href="/en" className="flex shrink-0 items-center gap-3" aria-label="QRFree home"><Image src="/makeqr.png" alt="" width={42} height={42} className="h-10 w-10 rounded-xl object-cover" /><span className="text-xl font-extrabold tracking-tight">QR<span className="text-cyan-400">Free</span></span></Link>
           <nav aria-label="Main navigation" className="hidden items-center gap-6 text-sm font-medium text-slate-300 lg:flex"><Link href="/en/generate" className="hover:text-white">Create QR</Link><Link href="/en/scan" className="hover:text-white">Scan QR</Link><Link href="/en/shorten" className="hover:text-white">Shorten link</Link><Link href="/en/blog" className="hover:text-white">QR guides</Link></nav>
           <Link href="/en/generate" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 sm:px-5">Get started free <ArrowRight size={16} /></Link>
         </div>
@@ -280,7 +281,7 @@ export function EnglishHome() {
             <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-3 shadow-2xl shadow-black/20 backdrop-blur sm:p-5">
               <div className="rounded-3xl bg-white p-5 text-slate-900 shadow-xl sm:p-7">
                 <div className="flex items-start justify-between gap-4"><div><p className="text-sm font-bold">Static QR Code</p><p className="mt-1 text-sm text-slate-500">One code, many ways to use it</p></div><span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">Ready to scan</span></div>
-                <img src="/qr-demo.png" alt="Example QR Code created with QRFree" width={320} height={320} fetchPriority="high" className="mx-auto mt-4 aspect-square w-full max-w-[320px] rounded-2xl object-contain" />
+                <Image src="/qr-demo.png" alt="Example QR Code created with QRFree" width={320} height={320} fetchPriority="high" className="mx-auto mt-4 aspect-square w-full max-w-[320px] rounded-2xl object-contain" />
                 <div className="mt-4 grid gap-2 sm:grid-cols-3"><div className="rounded-xl bg-cyan-50 px-3 py-2.5 text-center text-xs font-semibold text-cyan-900">Links & websites</div><div className="rounded-xl bg-blue-50 px-3 py-2.5 text-center text-xs font-semibold text-blue-900">Wi-Fi & text</div><div className="rounded-xl bg-violet-50 px-3 py-2.5 text-center text-xs font-semibold text-violet-900">Contacts</div></div>
               </div>
             </div>
@@ -321,7 +322,7 @@ export function EnglishHome() {
       </div></div></section>
 
       <section aria-labelledby="faq-heading-en" className="px-5 py-16 sm:px-8 sm:py-20"><div className="mx-auto max-w-4xl"><div className="text-center"><p className="text-sm font-bold uppercase tracking-[0.14em] text-cyan-800">Frequently asked questions</p><h2 id="faq-heading-en" className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Using QRFree</h2></div><div className="mt-8 divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white px-5 sm:px-7">
-        <details className="group py-5"><summary className="cursor-pointer list-none pr-8 font-bold text-slate-900">Is QRFree free to use? Do I need an account?<span aria-hidden="true" className="float-right text-cyan-700 transition group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl leading-7 text-slate-600">QRFree's QR generator, scanner, and link shortener are free to use without creating an account.</p></details>
+        <details className="group py-5"><summary className="cursor-pointer list-none pr-8 font-bold text-slate-900">Is QRFree free to use? Do I need an account?<span aria-hidden="true" className="float-right text-cyan-700 transition group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl leading-7 text-slate-600">QRFree&apos;s QR generator, scanner, and link shortener are free to use without creating an account.</p></details>
         <details className="group py-5"><summary className="cursor-pointer list-none pr-8 font-bold text-slate-900">Can I create QR Codes offline?<span aria-hidden="true" className="float-right text-cyan-700 transition group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl leading-7 text-slate-600">Yes. Open the QR generator while online to save it on your device, then create and download QR Codes offline. Usage counters need an Internet connection.</p></details>
         <details className="group py-5"><summary className="cursor-pointer list-none pr-8 font-bold text-slate-900">Can I scan a QR Code from an image or my screen?<span aria-hidden="true" className="float-right text-cyan-700 transition group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl leading-7 text-slate-600">Yes. Use the camera, upload an image, paste a copied image, or select the area containing the code on your screen.</p></details>
         <details className="group py-5"><summary className="cursor-pointer list-none pr-8 font-bold text-slate-900">Can I change or expire a short link?<span aria-hidden="true" className="float-right text-cyan-700 transition group-open:rotate-45">+</span></summary><p className="mt-3 max-w-3xl leading-7 text-slate-600">Short links do not expire automatically, but their destination cannot currently be edited. Create a new link if the destination changes.</p></details>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import VisitorCounter from "@/components/VisitorCounter";
 import { createPageMetadata } from "@/lib/seo";
 import { ArrowRight, Link2, QrCode, ScanLine, ShieldCheck, WifiOff } from "lucide-react";
@@ -71,7 +72,7 @@ export default function HomePage() {
       <header className="bg-slate-950 text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="QRFree - Trang chủ">
-            <img src="/makeqr.png" alt="" width={42} height={42} className="h-10 w-10 rounded-xl object-cover" />
+            <Image src="/makeqr.png" alt="" width={42} height={42} className="h-10 w-10 rounded-xl object-cover" />
             <span className="text-xl font-extrabold tracking-tight">QR<span className="text-cyan-400">Free</span></span>
           </Link>
           <nav aria-label="Điều hướng chính" className="hidden items-center gap-6 text-sm font-medium text-slate-300 lg:flex">
@@ -131,7 +132,7 @@ export default function HomePage() {
                   </div>
                   <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">Sẵn sàng quét</span>
                 </div>
-                <img src="/qr-demo.png" alt="Ví dụ mã QR được tạo bằng QRFree" width={320} height={320} fetchPriority="high" className="mx-auto mt-4 aspect-square w-full max-w-[320px] rounded-2xl object-contain" />
+                <Image src="/qr-demo.png" alt="Ví dụ mã QR được tạo bằng QRFree" width={320} height={320} fetchPriority="high" className="mx-auto mt-4 aspect-square w-full max-w-[320px] rounded-2xl object-contain" />
                 <div className="mt-4 grid gap-2 sm:grid-cols-3">
                   <div className="rounded-xl bg-cyan-50 px-3 py-2.5 text-center text-xs font-semibold text-cyan-900">URL & website</div>
                   <div className="rounded-xl bg-blue-50 px-3 py-2.5 text-center text-xs font-semibold text-blue-900">Wi-Fi & văn bản</div>

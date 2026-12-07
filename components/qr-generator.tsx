@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 import QRCode from "react-qr-code";
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
+import NextImage from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { jsPDF } from "jspdf";
@@ -618,7 +618,7 @@ export default function Home() {
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <Link href={isEnglish ? "/en" : "/"} className="flex items-center gap-3" aria-label={copy.home}>
-          <img src="/makeqr.png" alt="" width={44} height={44} className="h-11 w-11 rounded-xl object-cover" />
+          <NextImage src="/makeqr.png" alt="" width={44} height={44} className="h-11 w-11 rounded-xl object-cover" />
           <span className="text-lg font-bold tracking-tight">QRFree</span>
         </Link>
         <Link href={isEnglish ? "/en/scan" : "/scan"} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold shadow-sm transition hover:border-indigo-300 hover:text-indigo-700">
@@ -684,7 +684,7 @@ export default function Home() {
                   <div>
                     <label htmlFor="file-input" className="inline-flex cursor-pointer items-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700">{logo ? copy.changeLogo : copy.chooseLogo}</label>
                     <input id="file-input" type="file" accept="image/*" onChange={(e) => { const file = e.target.files?.[0]; if (file) { const reader = new FileReader(); reader.onload = () => setLogo(reader.result as string); reader.readAsDataURL(file); } }} className="sr-only" />
-                    {logo && <div className="mt-3 flex items-center gap-3"><img src={logo} alt={copy.selectedLogo} className="h-12 w-12 rounded-lg border border-slate-200 object-cover" /><button type="button" onClick={() => setLogo(null)} className="text-sm font-medium text-rose-600 hover:underline">{copy.removeLogo}</button></div>}
+                    {logo && <div className="mt-3 flex items-center gap-3"><NextImage src={logo} alt={copy.selectedLogo} width={48} height={48} unoptimized className="h-12 w-12 rounded-lg border border-slate-200 object-cover" /><button type="button" onClick={() => setLogo(null)} className="text-sm font-medium text-rose-600 hover:underline">{copy.removeLogo}</button></div>}
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <label className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700">{copy.qrColor}<input aria-label={copy.qrColor} type="color" value={qrColor} onChange={(e) => setQrColor(e.target.value)} className="h-9 w-10 cursor-pointer border-0 bg-transparent p-0" /></label>
@@ -827,7 +827,7 @@ export default function Home() {
                     <div className={frameStyle === "gradient" ? "rounded-2xl p-3" : ""} style={frameStyle === "gradient" ? { backgroundColor: frameBgColor } : undefined}>
                       <div ref={qrRef} className="relative inline-block align-middle">
                         <QRCode value={qrValue} size={frameIsScene ? 200 : 256} fgColor={qrColor} bgColor={bgColor} level="H" />
-                        {logo && <img src={logo} alt={isEnglish ? "Logo in the center of the QR Code" : "Logo ở giữa mã QR"} className={`absolute left-1/2 top-1/2 ${frameIsScene ? "h-11 w-11" : "h-14 w-14"} -translate-x-1/2 -translate-y-1/2 rounded-lg border-[3px] border-white object-cover`} />}
+                        {logo && <NextImage src={logo} alt={isEnglish ? "Logo in the center of the QR Code" : "Logo ở giữa mã QR"} width={56} height={56} unoptimized className={`absolute left-1/2 top-1/2 ${frameIsScene ? "h-11 w-11" : "h-14 w-14"} -translate-x-1/2 -translate-y-1/2 rounded-lg border-[3px] border-white object-cover`} />}
                       </div>
                     </div>
                     {frameHasCaption && (
