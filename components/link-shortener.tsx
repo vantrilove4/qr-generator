@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { ArrowLeft, Check, Copy, Link2, QrCode, Scissors } from "lucide-react";
+import { Check, Copy, Link2, QrCode, Scissors } from "lucide-react";
 
 export default function LinkShortener() {
   const pathname = usePathname();
@@ -22,7 +22,6 @@ export default function LinkShortener() {
 
   const copy = isEnglish
     ? {
-        back: "Home",
         badge: "Free link shortener",
         title: "Turn a long link into a short one",
         intro: "Create a short, shareable link in seconds. No account or sign-in required.",
@@ -46,7 +45,6 @@ export default function LinkShortener() {
         secure: "Only http:// and https:// links are supported.",
       }
     : {
-        back: "Trang chủ",
         badge: "Công cụ rút gọn link miễn phí",
         title: "Biến link dài thành liên kết ngắn",
         intro: "Tạo liên kết gọn để chia sẻ chỉ trong vài giây. Không cần tài khoản hay đăng nhập.",
@@ -127,10 +125,6 @@ export default function LinkShortener() {
   return (
     <main className="min-h-screen bg-[radial-gradient(ellipse_at_top,_#e0f2fe,_#f8fafc_55%)] px-4 py-10 text-slate-900 sm:px-6 sm:py-16">
       <div className="mx-auto max-w-3xl">
-        <Link href={isEnglish ? "/en" : "/"} className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-cyan-800">
-          <ArrowLeft size={16} /> {copy.back}
-        </Link>
-
         <header className="mx-auto mt-10 max-w-2xl text-center sm:mt-14">
           <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-white/80 px-4 py-2 text-sm font-semibold text-cyan-800 shadow-sm">
             <Scissors size={16} /> {copy.badge}

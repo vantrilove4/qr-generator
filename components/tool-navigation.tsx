@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 
@@ -12,17 +13,20 @@ export default function ToolNavigation() {
   const localPath = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
 
   const isHome = localPath === "/";
+  const showNavigationBrand = !isHome && localPath !== "/generate";
   if (!isHome && !toolPaths.includes(localPath as (typeof toolPaths)[number])) return null;
 
   const links = isHome
     ? isEnglish
       ? [
+          { href: "/en", label: "Home", active: true },
           { href: "/en/generate", label: "Create QR", active: false },
           { href: "/en/scan", label: "Scan QR", active: false },
           { href: "/en/shorten", label: "Shorten link", active: false },
           { href: "/en/blog", label: "QR guides", active: false },
         ]
       : [
+          { href: "/", label: "Trang chủ", active: true },
           { href: "/generate", label: "Tạo QR", active: false },
           { href: "/scan", label: "Quét QR", active: false },
           { href: "/shorten", label: "Rút gọn link", active: false },
@@ -52,9 +56,20 @@ export default function ToolNavigation() {
   return (
     <nav
       aria-label={isEnglish ? "Main navigation" : "Điều hướng chính"}
-      className="min-w-0 flex-1"
+      className="flex min-w-0 flex-1 items-center gap-2"
     >
-      <div className="hidden items-center justify-center gap-1 md:flex lg:gap-2">
+      {showNavigationBrand && (
+        <Link
+          href={isEnglish ? "/en" : "/"}
+          aria-label={isEnglish ? "QRFree home" : "QRFree trang chủ"}
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl px-1 py-1 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600"
+        >
+          <Image src="/makeqr.png" alt="" width={36} height={36} className="h-9 w-9 rounded-xl object-cover" />
+          <span className="text-base font-bold tracking-tight text-slate-900">QRFree</span>
+        </Link>
+      )}
+
+      <div className="hidden min-w-0 flex-1 items-center justify-center gap-1 md:flex lg:gap-2">
         {links.map((link) => (
           <Link
             key={link.href}

@@ -75,9 +75,6 @@ export default function HomePage() {
             <Image src="/makeqr.png" alt="" width={42} height={42} className="h-10 w-10 rounded-xl object-cover" />
             <span className="text-xl font-extrabold tracking-tight">QR<span className="text-cyan-400">Free</span></span>
           </Link>
-          <Link href="/generate" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 sm:px-5">
-            Bắt đầu miễn phí <ArrowRight size={16} />
-          </Link>
         </div>
       </header>
 

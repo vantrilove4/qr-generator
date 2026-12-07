@@ -1,7 +1,6 @@
 //"use client";
 
 import QrScanner from "@/components/qr-scanner";
-import Link from "next/link";
 //import { ScanLine } from "lucide-react";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -17,13 +16,6 @@ export default function ScanPage() {
         <div className="grid w-full items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8">
           {/* Left */}
           <div className="flex flex-col justify-center">
-            <Link
-              href="/generate"
-              className="mb-8 w-fit rounded-2xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-            >
-              ← Tạo QR
-            </Link>
-
             <h1 className="text-3xl font-bold leading-tight tracking-tight text-zinc-900 sm:text-4xl">
               Quét mã QR trực tuyến miễn phí
             </h1>

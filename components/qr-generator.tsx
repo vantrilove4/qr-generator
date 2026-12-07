@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
+import type { FormEvent } from "react";
 import QRCode from "react-qr-code";
 import { motion } from "framer-motion";
 import NextImage from "next/image";
@@ -31,6 +32,34 @@ export default function Home() {
     freeTool: isEnglish ? "Free tool" : "Công cụ miễn phí",
     createTitle: isEnglish ? "Create your QR Code" : "Tạo mã QR của bạn",
     createDescription: isEnglish ? "Enter your content, customize the design if you like, then download the QR Code." : "Nhập nội dung, tùy chỉnh giao diện nếu muốn, rồi tải mã QR về thiết bị.",
+    modeTitle: isEnglish ? "Choose how to create your QR Code" : "Chọn cách tạo mã QR",
+    regularMode: isEnglish ? "Simple QR (no data stored)" : "Mã QR đơn giản không lưu dữ liệu",
+    regularModeHint: isEnglish ? "QR content stays on this device and is not saved on the server. Recent history remains in this browser; works offline." : "Nội dung QR không lưu trên máy chủ; lịch sử gần đây vẫn lưu trong trình duyệt. Dùng được offline.",
+    trackedMode: isEnglish ? "Track QR opens" : "QR có thống kê lượt mở",
+    trackedModeHint: isEnglish ? "For website links. Opens are counted when the link is visited." : "Dành cho đường dẫn website. Hệ thống đếm khi liên kết được mở.",
+    trackedUrlOnly: isEnglish ? "Tracking works with website links only. Scanning requires an Internet connection." : "Theo dõi chỉ dùng cho đường dẫn website. Người quét cần có kết nối Internet.",
+    trackedOffline: isEnglish ? "Connect to the Internet to create a tracked QR Code. Regular QR Codes still work offline." : "Hãy kết nối Internet để tạo QR có thống kê. QR thông thường vẫn tạo được khi offline.",
+    trackedCreate: isEnglish ? "Create tracked QR Code" : "Tạo QR có thống kê",
+    trackedCreating: isEnglish ? "Creating tracked QR Code…" : "Đang tạo QR có thống kê…",
+    trackedCreateError: isEnglish ? "Could not create a tracked QR Code. Please try again." : "Chưa tạo được QR có thống kê. Vui lòng thử lại.",
+    trackingCode: isEnglish ? "Tracking code" : "Mã tra cứu lượt mở",
+    copyTrackingCode: isEnglish ? "Copy code" : "Sao chép mã",
+    trackingCodeCopied: isEnglish ? "Code copied" : "Đã sao chép mã",
+    trackingCodeCopyError: isEnglish ? "Could not copy the code. Please select and copy it." : "Không sao chép được mã. Vui lòng chọn và sao chép thủ công.",
+    trackingCodeHint: isEnglish ? "Save this code. Anyone with it can view the total open count." : "Hãy lưu mã này để tra cứu sau. Ai có mã cũng có thể xem tổng lượt mở.",
+    statsTitle: isEnglish ? "Look up QR open statistics" : "Tra cứu lượt mở mã QR",
+    statsDescription: isEnglish ? "Enter the tracking code saved when you created the QR Code." : "Nhập mã tra cứu đã lưu khi bạn tạo QR có thống kê.",
+    statsPlaceholder: isEnglish ? "20-character tracking code" : "Mã tra cứu gồm 20 ký tự",
+    statsSubmit: isEnglish ? "Look up" : "Tra cứu",
+    statsLoading: isEnglish ? "Looking up…" : "Đang tra cứu…",
+    statsInvalidCode: isEnglish ? "Enter a valid 20-character tracking code." : "Nhập mã tra cứu hợp lệ gồm 20 ký tự.",
+    statsNotFound: isEnglish ? "No tracked QR Code was found for this code." : "Không tìm thấy QR có thống kê với mã này.",
+    statsError: isEnglish ? "Could not load the statistics. Please try again." : "Chưa tải được thống kê. Vui lòng thử lại.",
+    totalOpens: isEnglish ? "Total opens" : "Tổng lượt mở",
+    createdAt: isEnglish ? "Created" : "Ngày tạo",
+    lastOpenedAt: isEnglish ? "Last opened" : "Mở gần nhất",
+    neverOpened: isEnglish ? "Not opened yet" : "Chưa có lượt mở",
+    accessCountNote: isEnglish ? "Counts link requests, including repeat visits and some previews. It does not represent unique people." : "Đếm lượt yêu cầu mở link, có thể gồm lượt mở lại và một số lượt xem trước; không phải số người riêng biệt.",
     enterContent: isEnglish ? "Enter content" : "Nhập nội dung",
     chooseType: isEnglish ? "Choose a QR type and enter the details." : "Chọn loại QR rồi điền thông tin.",
     qrType: isEnglish ? "QR Code type" : "Loại mã QR",
@@ -100,6 +129,7 @@ export default function Home() {
 
   // Loại QR
   const [qrType, setQrType] = useState("text");
+  const [qrMode, setQrMode] = useState<"regular" | "tracked">("regular");
 
   // Các input khác nhau theo loại QR
   const [text, setText] = useState("");
@@ -115,6 +145,18 @@ export default function Home() {
   const [cryptoAddress, setCryptoAddress] = useState("");
 
   const [qrValue, setQrValue] = useState<string | null>(null);
+  const [trackingCode, setTrackingCode] = useState<string | null>(null);
+  const [isCreatingTracked, setIsCreatingTracked] = useState(false);
+  const [trackingCodeCopied, setTrackingCodeCopied] = useState(false);
+  const [statsCode, setStatsCode] = useState("");
+  const [statsResult, setStatsResult] = useState<{
+    code: string;
+    accessCount: number;
+    createdAt: string;
+    lastAccessedAt: string | null;
+  } | null>(null);
+  const [isLookingUpStats, setIsLookingUpStats] = useState(false);
+  const [statsError, setStatsError] = useState("");
   const [formError, setFormError] = useState("");
   const [history, setHistory] = useState<{ text: string }[]>([]);
   const [isOnline, setIsOnline] = useState(true);
@@ -227,8 +269,131 @@ export default function Home() {
     }
   };
 
+  const chooseQrMode = (mode: "regular" | "tracked") => {
+    setQrMode(mode);
+    setQrValue(null);
+    setTrackingCode(null);
+    setTrackingCodeCopied(false);
+    setFormError("");
+    if (mode === "tracked") setQrType("url");
+  };
+
+  const copyTrackedCode = async () => {
+    if (!trackingCode) return;
+    try {
+      await navigator.clipboard.writeText(trackingCode);
+      setTrackingCodeCopied(true);
+      window.setTimeout(() => setTrackingCodeCopied(false), 1800);
+    } catch {
+      setFormError(copy.trackingCodeCopyError);
+    }
+  };
+
+  const lookupTrackedQr = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const code = statsCode.trim().toLowerCase();
+    setStatsError("");
+    setStatsResult(null);
+
+    if (!/^[a-f0-9]{20}$/.test(code)) {
+      setStatsError(copy.statsInvalidCode);
+      return;
+    }
+
+    setIsLookingUpStats(true);
+    try {
+      const response = await fetch(`/api/tracked-qrs/${code}`, { cache: "no-store" });
+      if (response.status === 404) {
+        setStatsError(copy.statsNotFound);
+        return;
+      }
+      if (!response.ok) throw new Error("stats_unavailable");
+
+      const result = await response.json();
+      if (
+        typeof result.code !== "string" ||
+        typeof result.accessCount !== "number" ||
+        typeof result.createdAt !== "string"
+      ) {
+        throw new Error("invalid_stats_response");
+      }
+      setStatsResult(result);
+    } catch {
+      setStatsError(copy.statsError);
+    } finally {
+      setIsLookingUpStats(false);
+    }
+  };
+
+  const formatStatsDate = (value: string | null) => {
+    if (!value) return copy.neverOpened;
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return copy.neverOpened;
+    return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(date);
+  };
+
   // Tạo giá trị QR dựa vào loại
   const generateQR = async () => {
+    if (qrMode === "tracked") {
+      const targetValue = url.trim();
+      if (!targetValue) {
+        setFormError(copy.missingContent);
+        setQrValue(null);
+        setTrackingCode(null);
+        return;
+      }
+
+      let target: URL;
+      try {
+        target = new URL(targetValue);
+      } catch {
+        setFormError(copy.missingContent);
+        setQrValue(null);
+        setTrackingCode(null);
+        return;
+      }
+      if ((target.protocol !== "http:" && target.protocol !== "https:") || target.username || target.password) {
+        setFormError(copy.missingContent);
+        setQrValue(null);
+        setTrackingCode(null);
+        return;
+      }
+      if (!isOnline) {
+        setFormError(copy.trackedOffline);
+        setQrValue(null);
+        setTrackingCode(null);
+        return;
+      }
+
+      setFormError("");
+      setQrValue(null);
+      setTrackingCode(null);
+      setIsCreatingTracked(true);
+      try {
+        const response = await fetch("/api/tracked-qrs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ targetUrl: target.href }),
+        });
+        const result: { code?: string; path?: string } = await response.json();
+        if (!response.ok || !result.code || !result.path || !/^[a-f0-9]{20}$/.test(result.code)) {
+          throw new Error("tracked_qr_create_failed");
+        }
+
+        const trackedUrl = new URL(result.path, window.location.origin).toString();
+        setQrValue(trackedUrl);
+        setTrackingCode(result.code);
+        setStatsCode(result.code);
+        setHistory((prev) => [{ text: trackedUrl }, ...prev].slice(0, 10));
+        void increaseDownload();
+      } catch {
+        setFormError(copy.trackedCreateError);
+      } finally {
+        setIsCreatingTracked(false);
+      }
+      return;
+    }
+
     let value = "";
     switch (qrType) {
       case "text":
@@ -632,7 +797,30 @@ export default function Home() {
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{copy.createTitle}</h1>
           <p className="mt-3 text-base leading-7 text-slate-600">{copy.createDescription}</p>
         </div>
-        {!isOnline && <p role="status" className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">{copy.offlineNotice}</p>}
+        <fieldset className="mb-6">
+          <legend className="mb-3 text-sm font-semibold text-slate-800">{copy.modeTitle}</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <button
+              type="button"
+              aria-pressed={qrMode === "regular"}
+              onClick={() => chooseQrMode("regular")}
+              className={`rounded-2xl border p-4 text-left transition ${qrMode === "regular" ? "border-indigo-500 bg-indigo-50 ring-2 ring-indigo-100" : "border-slate-200 bg-white hover:border-indigo-300"}`}
+            >
+              <span className="block font-semibold text-slate-900">{copy.regularMode}</span>
+              <span className="mt-1 block text-sm leading-6 text-slate-600">{copy.regularModeHint}</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={qrMode === "tracked"}
+              onClick={() => chooseQrMode("tracked")}
+              className={`rounded-2xl border p-4 text-left transition ${qrMode === "tracked" ? "border-cyan-500 bg-cyan-50 ring-2 ring-cyan-100" : "border-slate-200 bg-white hover:border-cyan-300"}`}
+            >
+              <span className="block font-semibold text-slate-900">{copy.trackedMode}</span>
+              <span className="mt-1 block text-sm leading-6 text-slate-600">{copy.trackedModeHint}</span>
+            </button>
+          </div>
+        </fieldset>
+        {!isOnline && <p role="status" className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">{qrMode === "tracked" ? copy.trackedOffline : copy.offlineNotice}</p>}
 
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(340px,0.85fr)]">
           <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
@@ -645,16 +833,24 @@ export default function Home() {
             </div>
 
             <div className="space-y-5">
-              <label className="block space-y-2">
-                <span className="text-sm font-medium text-slate-700">{copy.qrType}</span>
-                <select value={qrType} onChange={(e) => setQrType(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100">
-                  <option value="text">{copy.text}</option>
-                  <option value="url">{copy.url}</option>
-                  <option value="wifi">Wi-Fi</option>
-                  <option value="vcard">{copy.vcard}</option>
-                  <option value="crypto">{copy.crypto}</option>
-                </select>
-              </label>
+              {qrMode === "tracked" ? (
+                <div className="space-y-2">
+                  <span className="block text-sm font-medium text-slate-700">{copy.qrType}</span>
+                  <div className="rounded-xl border border-cyan-200 bg-cyan-50 px-3 py-3 text-sm font-medium text-cyan-900">{copy.url}</div>
+                  <p className="text-xs leading-5 text-slate-500">{copy.trackedUrlOnly}</p>
+                </div>
+              ) : (
+                <label className="block space-y-2">
+                  <span className="text-sm font-medium text-slate-700">{copy.qrType}</span>
+                  <select value={qrType} onChange={(e) => setQrType(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100">
+                    <option value="text">{copy.text}</option>
+                    <option value="url">{copy.url}</option>
+                    <option value="wifi">Wi-Fi</option>
+                    <option value="vcard">{copy.vcard}</option>
+                    <option value="crypto">{copy.crypto}</option>
+                  </select>
+                </label>
+              )}
 
               {qrType === "text" && <label className="block space-y-2"><span className="text-sm font-medium text-slate-700">{copy.content}</span><Input placeholder={copy.textPlaceholder} value={text} onChange={(e) => setText(e.target.value)} className="w-full rounded-xl border-slate-300 p-3" /></label>}
               {qrType === "url" && <label className="block space-y-2"><span className="text-sm font-medium text-slate-700">{copy.urlLabel}</span><Input type="url" placeholder="https://example.com" value={url} onChange={(e) => setUrl(e.target.value)} className="w-full rounded-xl border-slate-300 p-3" /></label>}
@@ -786,7 +982,7 @@ export default function Home() {
               </details>
 
               {formError && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{formError}</p>}
-              <Button onClick={generateQR} className="w-full rounded-xl bg-indigo-600 py-3 text-base font-semibold text-white shadow-sm hover:bg-indigo-700">{copy.createTitle}</Button>
+              <Button onClick={generateQR} disabled={isCreatingTracked || (qrMode === "tracked" && !isOnline)} className="w-full rounded-xl bg-indigo-600 py-3 text-base font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60">{qrMode === "tracked" ? isCreatingTracked ? copy.trackedCreating : copy.trackedCreate : copy.createTitle}</Button>
               <p className="text-center text-sm text-slate-500">{downloadCount.toLocaleString(locale)} {copy.qrCount}</p>
             </div>
 
@@ -794,7 +990,7 @@ export default function Home() {
               <details className="mt-6 border-t border-slate-200 pt-5">
                 <summary className="cursor-pointer text-sm font-semibold text-slate-700">{copy.history} ({history.length})</summary>
                 <div className="mt-3 max-h-48 space-y-2 overflow-y-auto">
-                  {history.map((item, i) => <button key={i} type="button" className="block w-full break-all rounded-xl border border-slate-200 bg-white p-3 text-left text-sm text-slate-600 hover:border-indigo-300" onClick={() => { setQrValue(item.text); setText(item.text); }}>{item.text}</button>)}
+                  {history.map((item, i) => <button key={i} type="button" className="block w-full break-all rounded-xl border border-slate-200 bg-white p-3 text-left text-sm text-slate-600 hover:border-indigo-300" onClick={() => { setQrValue(item.text); setText(item.text); try { const savedUrl = new URL(item.text, window.location.origin); const code = savedUrl.pathname.match(/^\/q\/([a-f0-9]{20})$/)?.[1] ?? null; setTrackingCode(code); } catch { setTrackingCode(null); } }}>{item.text}</button>)}
                 </div>
               </details>
             )}
@@ -865,9 +1061,48 @@ export default function Home() {
               <Button onClick={() => exportQR("pdf")} className="bg-violet-600 text-white hover:bg-violet-700">{copy.downloadPdf}</Button>
               <Button onClick={() => exportQR("share")} className="bg-sky-600 text-white hover:bg-sky-700">{copy.share}</Button>
             </div>}
+            {trackingCode && <div className="mt-4 rounded-2xl border border-cyan-200 bg-cyan-50 p-4">
+              <p className="text-sm font-semibold text-cyan-950">{copy.trackingCode}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <code className="min-w-0 flex-1 break-all rounded-lg bg-white px-3 py-2 text-sm text-slate-800">{trackingCode}</code>
+                <Button type="button" onClick={copyTrackedCode} className="bg-cyan-800 text-white hover:bg-cyan-900">{trackingCodeCopied ? copy.trackingCodeCopied : copy.copyTrackingCode}</Button>
+              </div>
+              <p className="mt-2 text-xs leading-5 text-cyan-900">{copy.trackingCodeHint}</p>
+            </div>}
             <p className="mt-5 text-center text-xs leading-5 text-slate-400">{copy.privacyNote}</p>
           </section>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-12 sm:px-8" aria-labelledby="tracked-qr-stats-title">
+        <details className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <summary id="tracked-qr-stats-title" className="cursor-pointer list-none font-semibold text-slate-900 marker:hidden">{copy.statsTitle}</summary>
+          <p className="mt-2 text-sm leading-6 text-slate-600">{copy.statsDescription}</p>
+          <form onSubmit={lookupTrackedQr} className="mt-4 flex flex-col gap-3 sm:flex-row">
+            <label htmlFor="tracked-qr-code" className="sr-only">{copy.trackingCode}</label>
+            <Input
+              id="tracked-qr-code"
+              value={statsCode}
+              onChange={(event) => setStatsCode(event.target.value)}
+              placeholder={copy.statsPlaceholder}
+              maxLength={20}
+              autoComplete="off"
+              className="min-w-0 flex-1 rounded-xl border-slate-300 p-3"
+            />
+            <Button type="submit" disabled={isLookingUpStats} className="bg-indigo-700 text-white hover:bg-indigo-800 disabled:opacity-60">
+              {isLookingUpStats ? copy.statsLoading : copy.statsSubmit}
+            </Button>
+          </form>
+          {statsError && <p role="alert" className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{statsError}</p>}
+          {statsResult && <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+            <dl className="grid gap-4 sm:grid-cols-3">
+              <div><dt className="text-xs font-medium text-emerald-800">{copy.totalOpens}</dt><dd className="mt-1 text-2xl font-bold text-emerald-950">{statsResult.accessCount.toLocaleString(locale)}</dd></div>
+              <div><dt className="text-xs font-medium text-emerald-800">{copy.createdAt}</dt><dd className="mt-1 text-sm font-semibold text-emerald-950">{formatStatsDate(statsResult.createdAt)}</dd></div>
+              <div><dt className="text-xs font-medium text-emerald-800">{copy.lastOpenedAt}</dt><dd className="mt-1 text-sm font-semibold text-emerald-950">{formatStatsDate(statsResult.lastAccessedAt)}</dd></div>
+            </dl>
+            <p className="mt-3 text-xs leading-5 text-emerald-900">{copy.accessCountNote}</p>
+          </div>}
+        </details>
       </section>
     </main>
   );

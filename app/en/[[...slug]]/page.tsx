@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import BlogIndex from "@/components/blog-index";
 import QrGenerator from "@/components/qr-generator";
 import QrScanner from "@/components/qr-scanner";
@@ -107,7 +106,6 @@ export default async function EnglishRoute({
         <div className="mx-auto flex min-h-screen max-w-[1200px] items-start px-4 py-8 sm:px-6 lg:py-12">
           <div className="grid w-full items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8">
             <div className="flex flex-col justify-center">
-              <Link href="/en/generate" className="mb-8 w-fit rounded-2xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">← Create QR</Link>
               <h1 className="text-3xl font-bold leading-tight tracking-tight text-zinc-900 sm:text-4xl">Free online QR Code scanner</h1>
               <p className="mt-5 max-w-sm text-base leading-7 text-zinc-500">Scan with your camera, upload or paste an image, or select the QR area on your screen.</p>
               <ul className="mt-7 space-y-3 text-sm text-zinc-600">
