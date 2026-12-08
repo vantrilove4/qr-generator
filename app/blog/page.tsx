@@ -2,8 +2,8 @@ import { createPageMetadata } from "@/lib/seo";
 import BlogIndex from "@/components/blog-index";
 
 export const metadata = createPageMetadata(
-  "Hướng dẫn về mã QR và cách rút gọn link",
-  "Đọc hướng dẫn tạo, quét mã QR, rút gọn link và kiểm tra liên kết an toàn trước khi chia sẻ.",
+  "Cẩm nang mã QR và rút gọn link | QRFree",
+  "Hướng dẫn tạo và quét mã QR, dùng Wi-Fi QR, chia sẻ thanh toán, bảo mật liên kết và rút gọn URL trước khi chia sẻ.",
   "/blog",
 );
 

@@ -3,7 +3,11 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = createPageMetadata("Chính sách bảo mật QRFree", "Chính sách bảo mật song ngữ (Việt – Anh) của QRFree.io.vn", "/privacy");
+export const metadata = createPageMetadata(
+  "Chính sách bảo mật QRFree | Dữ liệu QR và link",
+  "Tìm hiểu dữ liệu được xử lý trên trình duyệt hoặc lưu khi dùng QR có thống kê lượt mở và công cụ rút gọn link của QRFree.",
+  "/privacy",
+);
 
 export default function PrivacyPage() {
   return (
@@ -56,13 +60,23 @@ export default function PrivacyPage() {
         </h2>
 
         <p>
-          <strong>VI:</strong> Lưu lịch sử QR bằng LocalStorage, không lưu nội
-          dung mã QR trên server.
+          <strong>VI:</strong> QR đơn giản được tạo trên thiết bị và lịch sử được
+          lưu cục bộ; nội dung QR đơn giản không được gửi lên máy chủ.
         </p>
 
         <p>
-          <strong>EN:</strong> QR history is stored locally on your browser. We
-          do not store QR content on our servers.
+          <strong>EN:</strong> Simple QR Codes are generated on your device and
+          their history is stored locally. Their content is not sent to our server.
+        </p>
+
+        <p>
+          <strong>VI:</strong> QR có thống kê lưu URL đích, số lượt mở và thời
+          điểm mở gần nhất để chuyển hướng và hiển thị thống kê.
+        </p>
+
+        <p>
+          <strong>EN:</strong> A tracked QR Code stores its destination URL, open
+          count, and most recent open time to handle redirects and show statistics.
         </p>
 
         <p>

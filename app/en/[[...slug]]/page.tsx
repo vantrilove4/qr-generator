@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { createOgImageUrl } from "@/lib/seo";
 import BlogIndex from "@/components/blog-index";
 import QrGenerator from "@/components/qr-generator";
 import QrScanner from "@/components/qr-scanner";
@@ -16,11 +17,11 @@ const origin = "https://qrfree.io.vn";
 const staticMetadata: Record<string, { title: string; description: string }> = {
   "": {
     title: "QR Code Generator, Scanner & Link Shortener | QRFree",
-    description: "Create free QR Codes for websites, Wi-Fi, text, and contacts. Scan with a camera, image, or screen, and shorten links without signing up.",
+    description: "Create simple or tracked QR Codes, scan with a camera, image, or screen, and shorten links for free without signing up.",
   },
   generate: {
-    title: "Free QR Code Generator",
-    description: "Create a static QR Code for a website, text, Wi-Fi, contact, or crypto wallet. Customize colors, add a logo, and download PNG or PDF.",
+    title: "Free QR Code Generator: Static or Tracked QR | QRFree",
+    description: "Create a simple QR Code for a website, text, Wi-Fi, contacts, or a crypto wallet, or make a tracked website QR that counts opens. Customize and download PNG or PDF.",
   },
   scan: {
     title: "Free Online QR Code Scanner",
@@ -34,10 +35,10 @@ const staticMetadata: Record<string, { title: string; description: string }> = {
     title: "QR Code and Link Shortening Guides",
     description: "Practical guides to creating and scanning QR Codes, shortening URLs, link safety, and common use cases.",
   },
-  about: { title: "About QRFree", description: "Learn about QRFree's free online QR Code generator and scanner." },
-  contact: { title: "Contact QRFree", description: "Contact QRFree for support, bug reports, or suggestions." },
-  privacy: { title: "Privacy Policy", description: "Read how QRFree processes QR content and handles local history and service analytics." },
-  terms: { title: "Terms of Use", description: "Terms for using QRFree's free QR Code creation and scanning tools." },
+  about: { title: "About QRFree | QR and Link Tools", description: "Learn about QRFree's browser-based QR generator and scanner, tracked QR open counts, and free link shortener." },
+  contact: { title: "Contact QRFree | Help with QR and Links", description: "Contact QRFree with questions, bug reports, or suggestions about creating and scanning QR Codes or shortening links." },
+  privacy: { title: "QRFree Privacy Policy | QR and Link Data", description: "See what QRFree processes in your browser and what is stored for tracked QR Codes, short links, and service analytics." },
+  terms: { title: "QRFree Terms of Use | QR and Link Tools", description: "Read the terms for creating and scanning QR Codes, using tracked QR statistics, and shortening links with QRFree." },
 };
 
 function metadataFor(path: string): Metadata {
@@ -51,6 +52,8 @@ function metadataFor(path: string): Metadata {
 
   const canonical = `${origin}/en${path ? `/${path}` : ""}`;
   const vietnamese = `${origin}${path ? `/${path}` : "/"}`;
+  const imageUrl = createOgImageUrl(path ? `/${path}` : "/", "en");
+  const isArticle = path.startsWith("blog/");
   return {
     title: meta.title,
     description: meta.description,
@@ -65,10 +68,10 @@ function metadataFor(path: string): Metadata {
       siteName: "QRFree",
       locale: "en_US",
       alternateLocale: ["vi_VN"],
-      type: article ? "article" : "website",
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "QRFree QR Code tools" }],
+      type: isArticle ? "article" : "website",
+      images: [{ url: imageUrl, width: 1200, height: 630, type: "image/png", alt: `${meta.title} — QRFree` }],
     },
-    twitter: { card: "summary_large_image", title: meta.title, description: meta.description, images: ["/og-image.png"] },
+    twitter: { card: "summary_large_image", title: meta.title, description: meta.description, images: [imageUrl] },
   };
 }
 

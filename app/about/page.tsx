@@ -3,7 +3,11 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = createPageMetadata("Giới thiệu QRFree", "Giới thiệu về QRFree.io.vn - Công cụ tạo và quét mã QR miễn phí.", "/about");
+export const metadata = createPageMetadata(
+  "Giới thiệu QRFree | Tạo, quét QR và rút gọn link",
+  "Tìm hiểu QRFree và các công cụ tạo mã QR, quét QR, rút gọn link miễn phí cùng cách xử lý dữ liệu của dịch vụ.",
+  "/about",
+);
 
 export default function AboutPage() {
   return (
@@ -14,19 +18,20 @@ export default function AboutPage() {
 
       <div className="space-y-4 text-muted-foreground leading-7">
         <p>
-          <strong>QRFree.io.vn</strong> là công cụ tạo và quét mã QR trực tuyến
-          miễn phí, giúp người dùng dễ dàng tạo các loại mã QR phục vụ học tập,
+          <strong>QRFree.io.vn</strong> cung cấp công cụ tạo mã QR, quét mã QR
+          và rút gọn link miễn phí, giúp người dùng chia sẻ thông tin cho học tập,
           công việc và nhu cầu cá nhân.
         </p>
 
         <p>
-          Công cụ hiện hỗ trợ tạo QR tĩnh cho URL, văn bản, Wi-Fi, danh bạ vCard
-          và địa chỉ ví crypto; đồng thời cho phép tùy chỉnh màu, thêm logo và tải PNG hoặc PDF.
+          Bạn có thể tạo QR đơn giản cho URL, văn bản, Wi-Fi, danh bạ vCard và
+          địa chỉ ví crypto, hoặc tạo QR website có thống kê lượt mở. Mã có thể
+          tùy chỉnh màu, logo, khung và tải xuống dưới dạng PNG hoặc PDF.
         </p>
 
         <p>
-          Bên cạnh đó, QRFree còn cung cấp tính năng quét mã QR trực tiếp bằng
-          camera hoặc từ hình ảnh tải lên, mang lại trải nghiệm nhanh chóng và tiện lợi.
+          Bạn có thể quét mã bằng camera, tải ảnh lên, dán ảnh từ clipboard hoặc
+          chọn vùng trên màn hình. Công cụ rút gọn link giúp chia sẻ URL ngắn gọn hơn.
         </p>
 
         <p>

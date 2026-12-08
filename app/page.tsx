@@ -6,7 +6,7 @@ import { ArrowRight, Link2, QrCode, ScanLine, ShieldCheck, WifiOff } from "lucid
 
 export const metadata = createPageMetadata(
   "QRFree - Tạo mã QR miễn phí, quét QR và rút gọn link",
-  "Tạo mã QR cho website, Wi-Fi, văn bản và danh thiếp; quét QR bằng camera, ảnh hoặc màn hình; rút gọn link miễn phí với QRFree.",
+  "Tạo QR đơn giản hoặc QR website có thống kê lượt mở; quét mã bằng camera, ảnh hoặc màn hình; rút gọn link miễn phí với QRFree.",
   "/",
 );
 

@@ -6,7 +6,11 @@ import { createPageMetadata } from "@/lib/seo";
 
 
 
-export const metadata = createPageMetadata("Quét mã QR trực tuyến miễn phí", "Quét mã QR bằng camera, ảnh tải lên hoặc vùng màn hình đã chọn. Nội dung được đọc ngay trên trình duyệt.", "/scan");
+export const metadata = createPageMetadata(
+  "Quét mã QR trực tuyến miễn phí | QRFree",
+  "Quét mã QR bằng camera, tải ảnh lên, dán ảnh từ clipboard hoặc chọn vùng trên màn hình. Đọc và sao chép kết quả ngay trong trình duyệt, không cần đăng ký.",
+  "/scan",
+);
 
 export default function ScanPage() {
   return (

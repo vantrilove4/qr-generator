@@ -3,7 +3,11 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = createPageMetadata("Liên hệ QRFree", "Thông tin liên hệ của QRFree.io.vn", "/contact");
+export const metadata = createPageMetadata(
+  "Liên hệ QRFree | Hỗ trợ công cụ QR và link ngắn",
+  "Gửi góp ý, báo lỗi hoặc yêu cầu hỗ trợ về công cụ tạo mã QR, quét QR và rút gọn link QRFree.",
+  "/contact",
+);
 
 export default function ContactPage() {
   return (

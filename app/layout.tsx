@@ -20,26 +20,6 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
   },
 
-  title: "QRFree - Tạo & Quét Mã QR Miễn Phí",
-
-  description:
-    "Tạo mã QR tĩnh cho website, văn bản, Wi-Fi, danh bạ vCard và địa chỉ ví crypto; tùy chỉnh màu, thêm logo và tải PNG hoặc PDF. Quét mã QR bằng camera, ảnh hoặc màn hình.",
-
-  keywords: [
-    "QR Code",
-    "Tạo mã QR",
-    "Quét mã QR",
-    "QR Generator",
-    "QR Scanner",
-    "QR miễn phí",
-    "Tạo QR online",
-    "QR WiFi",
-    "QR URL",
-    "QR Contact",
-    "QRFree",
-    "QRFree.io.vn",
-  ],
-
   authors: [
     {
       name: "QRFree",
@@ -62,35 +42,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
       "max-snippet": -1,
     },
-  },
-
-  openGraph: {
-    title: "QRFree - Tạo & Quét Mã QR Miễn Phí",
-    description:
-      "Tạo mã QR cho URL, văn bản, Wi-Fi, danh bạ vCard và địa chỉ ví crypto; quét QR bằng camera, ảnh hoặc màn hình.",
-
-    url: "https://qrfree.io.vn",
-    siteName: "QRFree",
-
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "QRFree - Tạo & Quét Mã QR Miễn Phí",
-      },
-    ],
-
-    locale: "vi_VN",
-    type: "website",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "QRFree - Tạo & Quét Mã QR Miễn Phí",
-    description:
-      "Tạo và quét mã QR miễn phí trực tuyến với nhiều tùy chọn tùy chỉnh.",
-    images: ["/og-image.png"],
   },
 
   category: "technology",

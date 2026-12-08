@@ -2,7 +2,11 @@
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = createPageMetadata("Điều khoản sử dụng QRFree", "Điều khoản sử dụng của QRFree.io.vn", "/terms");
+export const metadata = createPageMetadata(
+  "Điều khoản sử dụng QRFree | Tạo và quét mã QR",
+  "Các điều khoản áp dụng khi tạo, quét mã QR và sử dụng dịch vụ rút gọn link trên QRFree.",
+  "/terms",
+);
 
 export default function TermsPage() {
   return (
