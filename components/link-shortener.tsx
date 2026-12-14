@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Check, Copy, Link2, QrCode, Scissors } from "lucide-react";
+import { getToolUsageCount } from "@/lib/tool-usage-counters";
 
 export default function LinkShortener() {
   const pathname = usePathname();
@@ -15,9 +16,20 @@ export default function LinkShortener() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
   const [notFound, setNotFound] = useState(false);
+  const [shortLinksCreated, setShortLinksCreated] = useState<number | null>(null);
 
   useEffect(() => {
     setNotFound(new URLSearchParams(window.location.search).get("notFound") === "1");
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    void getToolUsageCount("short_links_created").then((count) => {
+      if (!cancelled && count !== null) setShortLinksCreated(count);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const copy = isEnglish
@@ -30,6 +42,7 @@ export default function LinkShortener() {
         submit: "Shorten link",
         working: "Creating link…",
         output: "Your short link",
+        linksCreated: "short links created",
         copy: "Copy link",
         copied: "Copied",
         invalid: "Enter a complete link starting with https:// or http://.",
@@ -53,6 +66,7 @@ export default function LinkShortener() {
         submit: "Rút gọn link",
         working: "Đang tạo liên kết…",
         output: "Link rút gọn của bạn",
+        linksCreated: "link rút gọn đã tạo",
         copy: "Sao chép link",
         copied: "Đã sao chép",
         invalid: "Hãy nhập đường dẫn đầy đủ bắt đầu bằng https:// hoặc http://.",
@@ -96,6 +110,8 @@ export default function LinkShortener() {
       const result: { path?: string } = await response.json();
       if (!response.ok || !result.path) throw new Error("create_failed");
       setShortUrl(`${window.location.origin}${result.path}`);
+      const count = await getToolUsageCount("short_links_created");
+      if (count !== null) setShortLinksCreated(count);
     } catch {
       setError(copy.failure);
     } finally {
@@ -156,6 +172,10 @@ export default function LinkShortener() {
             </div>
             <p id="url-help" className="text-xs leading-5 text-slate-500">{copy.secure}</p>
           </form>
+
+          <p className="mt-4 text-center text-sm text-slate-500">
+            {shortLinksCreated === null ? "—" : shortLinksCreated.toLocaleString(isEnglish ? "en-US" : "vi-VN")} {copy.linksCreated}
+          </p>
 
           {error && <p role="alert" className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>}
           {notFound && <p role="status" className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">{copy.missing}</p>}

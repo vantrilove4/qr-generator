@@ -7,19 +7,10 @@ import NextImage from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { jsPDF } from "jspdf";
-import { createClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import { ScanLine } from "lucide-react";
 import { usePathname } from "next/navigation";
-
-
-
-
-//// Kết nối Supabase
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
+import { getToolUsageCount, incrementToolUsageCount } from "@/lib/tool-usage-counters";
 
 
 export default function Home() {
@@ -160,7 +151,7 @@ export default function Home() {
   const [formError, setFormError] = useState("");
   const [history, setHistory] = useState<{ text: string }[]>([]);
   const [isOnline, setIsOnline] = useState(true);
-  const [downloadCount, setDownloadCount] = useState<number>(0);
+  const [qrCreatedCount, setQrCreatedCount] = useState<number | null>(null);
   const [logo, setLogo] = useState<string | null>(null);
   const [qrColor, setQrColor] = useState("#000000");
   const [bgColor, setBgColor] = useState("#ffffff");
@@ -235,38 +226,18 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const fetchCount = async () => {
-      try {
-        const { data } = await supabase
-          .from("qr_downloads")
-          .select("downloads")
-          .eq("qr_text", 1)
-          .single();
-        if (data) setDownloadCount(data.downloads);
-      } catch {
-        // QR generation does not depend on the optional usage counter.
-      }
+    let cancelled = false;
+    void getToolUsageCount("qr_created").then((count) => {
+      if (!cancelled && count !== null) setQrCreatedCount(count);
+    });
+    return () => {
+      cancelled = true;
     };
-    void fetchCount();
   }, []);
 
-  const increaseDownload = async () => {
-    try {
-      const { data: existing } = await supabase
-        .from("qr_downloads")
-        .select("downloads")
-        .eq("qr_text", 1)
-        .single();
-      if (existing) {
-        await supabase
-          .from("qr_downloads")
-          .update({ downloads: existing.downloads + 1 })
-          .eq("qr_text", 1)
-          .single();
-      }
-    } catch {
-      // Do not block local QR generation when the metrics service is offline.
-    }
+  const incrementQrCreatedCount = async () => {
+    const count = await incrementToolUsageCount("qr_created");
+    if (count !== null) setQrCreatedCount(count);
   };
 
   const chooseQrMode = (mode: "regular" | "tracked") => {
@@ -385,7 +356,7 @@ export default function Home() {
         setTrackingCode(result.code);
         setStatsCode(result.code);
         setHistory((prev) => [{ text: trackedUrl }, ...prev].slice(0, 10));
-        void increaseDownload();
+        void incrementQrCreatedCount();
       } catch {
         setFormError(copy.trackedCreateError);
       } finally {
@@ -444,7 +415,7 @@ export default function Home() {
     setFormError("");
     setQrValue(value);
     setHistory((prev) => [{ text: value }, ...prev].slice(0, 10));
-    void increaseDownload();
+    void incrementQrCreatedCount();
   };
 
   const drawRoundedRect = (
@@ -983,7 +954,7 @@ export default function Home() {
 
               {formError && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{formError}</p>}
               <Button onClick={generateQR} disabled={isCreatingTracked || (qrMode === "tracked" && !isOnline)} className="w-full rounded-xl bg-indigo-600 py-3 text-base font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60">{qrMode === "tracked" ? isCreatingTracked ? copy.trackedCreating : copy.trackedCreate : copy.createTitle}</Button>
-              <p className="text-center text-sm text-slate-500">{downloadCount.toLocaleString(locale)} {copy.qrCount}</p>
+              <p className="text-center text-sm text-slate-500">{qrCreatedCount === null ? "—" : qrCreatedCount.toLocaleString(locale)} {copy.qrCount}</p>
             </div>
 
             {history.length > 0 && (

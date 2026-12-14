@@ -3,14 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Html5Qrcode } from "html5-qrcode";
 import { BrowserQRCodeReader } from "@zxing/browser";
-import { createClient } from "@supabase/supabase-js";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { usePathname } from "next/navigation";
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
+import { getToolUsageCount, incrementToolUsageCount } from "@/lib/tool-usage-counters";
 
 export default function QrScanner() {
   const isEnglish = (usePathname() || "").startsWith("/en");
@@ -89,6 +84,7 @@ export default function QrScanner() {
   }, [isEnglish]);
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const cameraScanHandledRef = useRef(false);
   const selectionStartRef = useRef<{ x: number; y: number } | null>(null);
   const [result, setResult] = useState("");
   const [imageStatus, setImageStatus] = useState(t.clipboardStart);
@@ -97,38 +93,16 @@ export default function QrScanner() {
   const [screenStream, setScreenStream] = useState<MediaStream | null>(null);
   const [screenReady, setScreenReady] = useState(false);
   const [selectionRect, setSelectionRect] = useState<{ x: number; y: number; width: number; height: number } | null>(null);
-  const [scanCount, setScanCount] = useState(0);
+  const [scanCount, setScanCount] = useState<number | null>(null);
 
   const fetchScanCount = useCallback(async () => {
-    try {
-      const { data } = await supabase
-        .from("qr_downloads")
-        .select("downloads")
-        .eq("qr_text", 2)
-        .single();
-      if (data) setScanCount(data.downloads);
-    } catch {
-      // Scan results remain available if the optional counter is offline.
-    }
+    const count = await getToolUsageCount("qr_scanned");
+    if (count !== null) setScanCount(count);
   }, []);
 
   const incrementScanCount = useCallback(async () => {
-    try {
-      const { data } = await supabase
-        .from("qr_downloads")
-        .select("downloads")
-        .eq("qr_text", 2)
-        .single();
-      if (!data) return;
-      const newCount = data.downloads + 1;
-      await supabase
-        .from("qr_downloads")
-        .update({ downloads: newCount })
-        .eq("qr_text", 2);
-      setScanCount(newCount);
-    } catch {
-      // Do not treat a counter failure as a QR decoding failure.
-    }
+    const count = await incrementToolUsageCount("qr_scanned");
+    if (count !== null) setScanCount(count);
   }, []);
 
   const processImageFile = useCallback(async (file: File) => {
@@ -216,6 +190,7 @@ export default function QrScanner() {
 
   const startScanner = async () => {
     setScanError("");
+    cameraScanHandledRef.current = false;
     const scanner = new Html5Qrcode("reader");
     scannerRef.current = scanner;
     setScanning(true);
@@ -224,6 +199,8 @@ export default function QrScanner() {
         { facingMode: "environment" },
         { fps: 15, qrbox: 280 },
         (decodedText) => {
+          if (cameraScanHandledRef.current) return;
+          cameraScanHandledRef.current = true;
           setResult(decodedText);
           void incrementScanCount();
           void scanner.stop().then(() => scanner.clear()).catch(() => undefined);
@@ -361,7 +338,7 @@ export default function QrScanner() {
           <h2 className="text-lg font-semibold text-slate-900">{t.chooseMethod}</h2>
           <p className="mt-1 text-sm text-slate-500">{t.methodHint}</p>
         </div>
-        <div className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">{t.scanned} {scanCount.toLocaleString(isEnglish ? "en-US" : "vi-VN")}</div>
+        <div className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">{t.scanned} {scanCount === null ? "—" : scanCount.toLocaleString(isEnglish ? "en-US" : "vi-VN")}</div>
       </div>
 
       {!screenStream && <>
